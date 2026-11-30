@@ -1,9 +1,10 @@
-% Enum classes for how frequent a random event can happen
+% Enum classes for how frequent a random event can happen,
+% which also tell how long to cool down before triggering again
 
 classdef Frequency < uint8
     enumeration
-        Anytime (1) % A: Multiple times a day
-        Daily   (2) % D: Once every day
-        Weekly  (3) % W: Once every week
+        Anytime (1) 
+        Daily   (2) 
+        Weekly  (3) 
     end
 end

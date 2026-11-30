@@ -1,5 +1,5 @@
 % Updates the event list after a random event has been played.
-% Always records the day the event happened. If the player fully
+% Records the day the event happened and if the player fully
 % completed it, also counts the completion and unlocks any event
 % listed in UnlocksNext
 %
@@ -11,7 +11,7 @@
 
 function events = completeEvent(events, chosenEvent, currentDay, completedFully)
 
-% Find the triggered event in the corresponding struct
+% Find the triggered event in the corresponding array
 idx = find([events.Name] == chosenEvent.Name, 1);
 
 % Record the day it happened in LastTriggeredDay

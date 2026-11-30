@@ -1,99 +1,4 @@
-clear
-clc
-%close all
-
-
-%% Guide to Stats
-
-% Daily Stats:
-% -----------------
-% Stamina : 100/100
-% Health : 100/100
-% Hunger : 100/100
-% Fatigue : 0/100
-% Stress : 0/100
-
-% School Stats:
-% -----------------
-% Ranks: A [100]
-%        B (100,80]
-%        C (80, 60]
-%        D (60, 40]
-%        F (40, 0]
-% -----------------
-% Subjects:
-% -----------------
-% Math
-% English
-% Science
-% History
-
-% Cumulative Stats:
-% -----------------
-% Ranks: S [100,95]
-%        A (85,75]
-%        B (75, 60]
-%        C (60, 40]
-%        D (40, 0]
-% -----------------
-% Strength: D
-% Dexterity: D
-% Intelligence: D
-% Charisma: D
-% Popularity: D
-
-function letter = getGrade(score)
-
-edges = [0, 40, 60, 80, 99.9999, 100]; 
-grades = ["F", "D", "C", "B", "A"];
-
-% Groups grades into 'bins' with edges, calling the function with a number
-% returns the corresponding bin.
-letter = grades(discretize(score, edges));
-
-end
-
-function letter = getRank(score)
-
-edges = [0, 40, 60, 75, 85, 95]; 
-grades = ["D", "C", "B", "A", "S"];
-
-letter = grades(discretize(score, edges));
-
-end
-
-% Dictionaries for Stats:
-statsDaily = dictionary("Stamina", 100, "Health", 100, "Hunger", 100,"Fatigue", 0, "Stress", 0);
-subjects = ["Math", "English", "Science", "History"];
-statsSchool = dictionary(subjects,0);
-skills = ["Strength", "Dexterity", "Intelligence", "Charisma", "Popularity"];
-statsCumulative = dictionary(skills, 0);
-
-% Test for getGrade & getRank:
-%{
-statsSchool("Math") = 40;
-statsCumulative("Strength") = 75;
-
-test1 = getGrade(statsSchool("Math"));
-test2 = getRank(statsCumulative("Strength"));
-
-disp(test1)
-disp(test2)
-%}
-
-% Test for statsDaily:
-%{
-disp("Stamina: "+dailyStats("Stamina") + "/100")
-disp("Health: "+dailyStats("Health") + "/100")
-disp("Fatigue: "+dailyStats("Fatigue") + "/100")
-disp("Stress: "+dailyStats("Stress") + "/100")
-disp("-----------------")
-%}
-
-
-
 %% Guide to Events
-
 
 % Indicators:
 % (0/#): How many times the event can be 'completed' in a run.
@@ -104,15 +9,51 @@ disp("-----------------")
 % D: This event can happen once every day
 % W: This event can happen once every week
 % 
-% H: This event cannot be ignored/ran away from until completed
+% H: This event cannot be ignored/ran away from until completed, and
+%    options are limited/altered by the event
 % T: This event triggers/unlocks events/activities after completion
 % 
+
 % Rarity of Events:
 % C - Common - Regular events, can be triggered anytime
 % R - Rare - Occurs less commonly, but can be triggered anytime
 % S - Secret - Has prerequisites that needs to be fulfilled before being
 % triggered
 % 
+
+% School (In-Class)
+% These events occur within a classroom,
+% but can occur in any subject.
+%
+% Nothing Happens(A, C, H) - Nothing special happens. 
+% If player chooses to focus during the class, +3 subject.
+% Else, -5 fatigue.
+%
+% The Pop Quiz(0/3, W, C, H) - The teacher announces a pop quiz. 
+% If player Intelligence >= C, or Grade >= B, +5 subject, 
+% otherwise, +3 stress +3 fatigue.
+%
+% Nodding Off(0/3, D, C) - The lesson is dragging on and the player's
+% eyelids are getting heavy. They can fight to stay awake for +3 subject, 
+% +5 fatigue, or put their head down for -10 fatigue, -3 subject and +5 stress 
+% if the teacher notices(50/50).
+%
+% The Group Project(0/3, W, C, H) - The player is paired with a classmate who
+% isn't pulling their weight. They can do all the work themselves for +5 
+% subject, +5 stress and +10 fatigue, or confront the partner. If 
+% player Popularity >= C or Charisma >= B, +5 subject, +3 popularity,
+% otherwise, +10 stress, +10 fatigue, +5 subject.
+%
+% The Surprise Presentation(0/2, W, R, H) - The teacher calls the player to
+% the front of the class to present on the spot. 
+% If player Charisma >=B, popularity>=B, or subject>=B, they impress
+% everyone for +5 popularity and +5 in that subject. Otherwise they stumble
+% through it for +5 stress, +3 subject.
+%
+% The Struggling Classmate(0/1, W, R, T, H) - A classmate
+% asks the player to help them understand the material. Helping
+% gives +5 popularity, +3 stress, and unlocks the
+% Study Group option after school, else focus on class for +3 subject.
 
 % School (w/o Classes):
 % -----------------
@@ -165,6 +106,7 @@ disp("-----------------")
 % 
 % Gym:
 % 
+% Study Group(S, D):
+% Attending gives +5 subject in any subject the player chooses, +5 fatigue.
 % Club Hangout(S, D): 
 % Attending the club gives +5 popularity, +5 fatigue.
-

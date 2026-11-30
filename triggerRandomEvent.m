@@ -1,5 +1,5 @@
-% Trigger a random event occurrence from a given struct of events,
-% and rolls a random rarity to pick from that struct.
+% Trigger a random event from the array of events,
+% and rolls a random rarity to pick from the available events.
 % This function does not handle completion, because the player could
 % choose to run away from the event, avoiding a cool down.
 %

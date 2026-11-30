@@ -1,4 +1,6 @@
-% Bundles all configs for random events in one struct array 
+% Bundles all configs for random events in one array 
+% A struct is an array that can hold multiple types 
+% (i.e. string, int, bool, etc)
 
 function events = createSchoolEvents()
 events = [ ...
