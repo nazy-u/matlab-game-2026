@@ -5,7 +5,6 @@ classdef Frequency < uint8
     enumeration
         Anytime (1) 
         Daily   (2) 
-        Weekly  (3)
-        Once    (4)
+        Once    (3)
     end
 end

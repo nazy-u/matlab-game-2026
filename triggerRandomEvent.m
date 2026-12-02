@@ -1,56 +1,47 @@
-% Trigger a random event from the array of events,
-% and rolls a random rarity to pick from the available events.
-% This function does not handle completion, because the player could
-% choose to run away from the event, avoiding a cool down.
-%
-% @param events         expects a struct array with fields
-%                       for: 
-%                       TimesCompleted, MaxCompletions, Unlocked, 
-%                       LastTriggeredDay, and Frequency
-% @param currentDay     The current day number
-
+% Chooses an eligible event for the current day.
 function chosenEvent = triggerRandomEvent(events, currentDay)
-
-% Create a boolean list of size events, to see which events can be
-% triggered
-isEligible = false(size(events));
+eligible = false(size(events));
 
 for i = 1:numel(events)
-    ev = events(i);
+    if events(i).TimesCompleted >= events(i).MaxCompletions
+        continue
+    end
 
-    % Check cooldown based on Frequency enum (Anytime, Daily, Weekly, or Once)
-    daysSinceLast = currentDay - ev.LastTriggeredDay;
-    switch ev.Freq
+    daysSinceLast = currentDay - events(i).LastTriggeredDay;
+    switch events(i).Frequency
         case Frequency.Anytime
-            isEligible(i) = true;
+            eligible(i) = true;
         case Frequency.Daily
-            isEligible(i) = (daysSinceLast >= 1);
-        case Frequency.Weekly
-            isEligible(i) = (daysSinceLast >= 7);
+            eligible(i) = daysSinceLast >= 1;
         case Frequency.Once
-            isEligible(i) = (daysSinceLast == -inf);
+            eligible(i) = isinf(events(i).LastTriggeredDay);
     end
 end
 
-validEvents = events(isEligible);
-
-% Pick a rarity from Rarities.m with weighted odds
-availableRarities = unique([validEvents.Rarity]);
-weights = zeros(size(availableRarities));
-
-for i = 1:numel(availableRarities)
-    switch availableRarities(i)
-        case Rarity.Common, weights(i) = 0.75;
-        case Rarity.Rare,   weights(i) = 0.20;
-        case Rarity.Secret, weights(i) = 0.05;
-    end
+validEvents = events(eligible);
+if isempty(validEvents)
+    chosenEvent = makeFallbackEvent();
+    return
 end
 
-% Turn weights into 0-to-1 drop ranges and pick a rarity
-edges = [0, cumsum(weights) / sum(weights)];
-rolledRarity = availableRarities(discretize(rand, edges));
+if rand < 0.75
+    pool = validEvents([validEvents.Rarity] == Rarity.Common);
+else
+    pool = validEvents([validEvents.Rarity] == Rarity.Rare);
+end
 
-% Pick one random event from the rolled rarity pool
-pool = validEvents([validEvents.Rarity] == rolledRarity);
+if isempty(pool)
+    pool = validEvents;
+end
+
 chosenEvent = pool(randi(numel(pool)));
+end
+
+function event = makeFallbackEvent()
+event.Name = "Nothing Happens";
+event.Rarity = Rarity.Common;
+event.Frequency = Frequency.Anytime;
+event.MaxCompletions = Inf;
+event.LastTriggeredDay = -Inf;
+event.TimesCompleted = 0;
 end
