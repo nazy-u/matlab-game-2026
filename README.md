@@ -16,9 +16,8 @@ to skip it.
 
 ## File structure
 
-- `main.m` - starts the game and runs the day loop.
+- `main.m` - starts the game, stores the event struct array, and runs the day loop.
 - `simpleGameEngine.m` - draws sprites and reads keyboard input.
-- `createEvents.m` - stores the events and their limits.
 - `triggerRandomEvent.m` - filters eligible events and chooses one.
 - `completeEvent.m` - saves the chosen event's day and completion count.
 - `applyEvent.m` - changes stats when an event is completed or skipped.

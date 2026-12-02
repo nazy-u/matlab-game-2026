@@ -2,7 +2,7 @@
 function chosenEvent = triggerRandomEvent(events, currentDay)
 eligible = false(size(events));
 
-for i = 1:numel(events)
+for i = 1:length(events)
     if events(i).TimesCompleted >= events(i).MaxCompletions
         continue
     end
@@ -34,7 +34,7 @@ if isempty(pool)
     pool = validEvents;
 end
 
-chosenEvent = pool(randi(numel(pool)));
+chosenEvent = pool(randi(length(pool)));
 end
 
 function event = makeFallbackEvent()
