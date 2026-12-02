@@ -11,19 +11,14 @@
 
 function chosenEvent = triggerRandomEvent(events, currentDay)
 
-% Find which events are currently allowed to happen
+% Create a boolean list of size events, to see which events can be
+% triggered
 isEligible = false(size(events));
 
 for i = 1:numel(events)
     ev = events(i);
 
-    % Check if unlocked and under completion limit (0/#)
-    hasCompletionsLeft = ev.TimesCompleted < ev.MaxCompletions;
-    if ~ev.Unlocked || ~hasCompletionsLeft
-        continue;
-    end
-
-    % Check cooldown based on Frequency enum (A, D, W)
+    % Check cooldown based on Frequency enum (Anytime, Daily, Weekly, or Once)
     daysSinceLast = currentDay - ev.LastTriggeredDay;
     switch ev.Freq
         case Frequency.Anytime
@@ -32,6 +27,8 @@ for i = 1:numel(events)
             isEligible(i) = (daysSinceLast >= 1);
         case Frequency.Weekly
             isEligible(i) = (daysSinceLast >= 7);
+        case Frequency.Once
+            isEligible(i) = (daysSinceLast == -inf);
     end
 end
 

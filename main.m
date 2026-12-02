@@ -29,7 +29,7 @@ letter = grades(discretize(score, edges));
 end
 
 % Dictionaries for Stats:
-statsDaily = dictionary("Stamina", 100, "Health", 100, "Hunger", 100,"Fatigue", 0, "Stress", 0);
+statsDaily = dictionary("Health", 100, "Hunger", 100,"Fatigue", 0, "Stress", 0);
 subjects = ["Math", "English", "Science", "History"];
 statsSchool = dictionary(subjects,0);
 skills = ["Strength", "Dexterity", "Intelligence", "Charisma", "Popularity"];
