@@ -10,10 +10,12 @@ events = [
 end
 
 function event = makeEvent(name, rarity, frequency, maxCompletions)
+
 event.Name = name;
 event.Rarity = rarity;
 event.Frequency = frequency;
 event.MaxCompletions = maxCompletions;
 event.LastTriggeredDay = -Inf;
 event.TimesCompleted = 0;
+
 end
