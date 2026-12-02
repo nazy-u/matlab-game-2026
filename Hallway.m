@@ -1,4 +1,3 @@
-
 clear
 clc
 close all
@@ -39,5 +38,5 @@ scene(12,12:13) = door;
 scene(6,8) = player;
 
 % Display hallway
-drawScene(game,Scene);
+drawScene(game,scene);
 title('BLINK! - School Hallway');
