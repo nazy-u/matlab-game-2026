@@ -1,0 +1,119 @@
+function [events, stats, showAllStats, currentTime, newUnlock] = ...
+    runLunchTurn(game, events, day, currentTime, subjects, stats, ...
+    statsPanel, storyPanel, choicePanels, showAllStats, unlockedActivities)
+newUnlock = "";
+drawScene(game, hallway());
+title("Hallway");
+set(gca, 'XTick', [], 'YTick', []);
+set(statsPanel, 'String', ...
+    statsSummary(stats, day, currentTime, showAllStats));
+set(choicePanels, 'Visible', 'off');
+
+[choice, showAllStats] = getMenuChoice( ...
+    game, "Lunch time. Where would you like to go?", ...
+    ["Head to the cafeteria", "Skip lunch"], stats, day, currentTime, ...
+    statsPanel, storyPanel, showAllStats);
+
+if choice == 1
+    [stats, showAllStats, currentTime] = runCafeteriaLunch( ...
+        game, day, currentTime, stats, statsPanel, storyPanel, ...
+        choicePanels, showAllStats, unlockedActivities);
+else
+    [events, stats, showAllStats, currentTime, newUnlock] = ...
+        runSkippedLunch(game, events, day, currentTime, subjects, stats, ...
+        statsPanel, storyPanel, choicePanels, showAllStats);
+end
+end
+
+function [stats, showAllStats, currentTime] = runCafeteriaLunch( ...
+    game, day, currentTime, stats, statsPanel, storyPanel, choicePanels, ...
+    showAllStats, unlockedActivities)
+drawScene(game, lunchRoom());
+title("Cafeteria");
+set(gca, 'XTick', [], 'YTick', []);
+
+options = "Sit alone";
+if any(unlockedActivities == "Club Hangout")
+    options(end + 1) = "Sit with your clubmates";
+end
+if any(unlockedActivities == "Study Group")
+    options(end + 1) = "Sit with the study group";
+end
+[choice, showAllStats] = getMenuChoice( ...
+    game, "Choose where to sit for lunch.", options, stats, day, ...
+    currentTime, statsPanel, storyPanel, showAllStats);
+
+previousStats = stats;
+[stats, currentTime] = advanceGameTime(stats, currentTime, 60);
+selectedOption = options(choice);
+if selectedOption == "Sit alone"
+    stats.Hunger = min(100, stats.Hunger + 35);
+    outcome = "You enjoy a quiet lunch and feel full.";
+elseif selectedOption == "Sit with your clubmates"
+    stats.Popularity = min(100, stats.Popularity + 3);
+    outcome = "You catch up with your clubmates and feel more included.";
+else
+    stats.Intelligence = min(100, stats.Intelligence + 3);
+    outcome = "You review classwork with the study group and learn something new.";
+end
+showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...
+    storyPanel, choicePanels, showAllStats, previousStats, outcome);
+end
+
+function [events, stats, showAllStats, currentTime, newUnlock] = ...
+    runSkippedLunch(game, events, day, currentTime, subjects, stats, ...
+    statsPanel, storyPanel, choicePanels, showAllStats)
+newUnlock = "";
+drawScene(game, hallway());
+title("Hallway");
+set(gca, 'XTick', [], 'YTick', []);
+set(statsPanel, 'String', ...
+    statsSummary(stats, day, currentTime, showAllStats));
+
+options = ["Linger in the halls", "Study " + subjects];
+[choice, showAllStats] = getMenuChoice( ...
+    game, "You skip lunch. Linger in the halls or study before class?", ...
+    options, stats, day, currentTime, statsPanel, storyPanel, showAllStats);
+
+if choice == 1
+    [events, stats, showAllStats, newUnlock] = runEventTurn( ...
+        game, hallway(), events, day, currentTime, subjects(3), ...
+        "Hallway", stats, statsPanel, storyPanel, choicePanels, showAllStats);
+    [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
+else
+    previousStats = stats;
+    subject = subjects(choice - 1);
+    stats.(subject) = min(100, stats.(subject) + 3);
+    stats.Fatigue = min(100, stats.Fatigue + 5);
+    [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
+    outcome = "You study " + subject + " and make progress.";
+    showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...
+        storyPanel, choicePanels, showAllStats, previousStats, outcome);
+end
+end
+
+function showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...
+    storyPanel, choicePanels, showAllStats, previousStats, outcome)
+set(statsPanel, 'String', ...
+    statsSummary(stats, day, currentTime, showAllStats, previousStats));
+set(storyPanel, 'String', outcome + newline + newline + ...
+    "Stats Change: " + describeStatChanges(previousStats, stats));
+set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
+set(choicePanels(2:3), 'Visible', 'off');
+showAllStats = waitForContinue( ...
+    game, statsPanel, stats, day, currentTime, showAllStats);
+end
+
+function showAllStats = waitForContinue( ...
+    game, statsPanel, stats, day, currentTime, showAllStats)
+while true
+    key = getKeyboardInput(game);
+    if key == '9'
+        showAllStats = ~showAllStats;
+        set(statsPanel, 'String', ...
+            statsSummary(stats, day, currentTime, showAllStats));
+    elseif key == '1'
+        break
+    end
+end
+end

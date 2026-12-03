@@ -11,6 +11,9 @@ These values are kept between events and stay between 0 and 100:
 | Fatigue | 20 | How tired the player is |
 | Stress | 30 | How stressed the player is |
 
+Hunger decreases by 5 for each hour the player is awake. Eating lunch alone or
+successfully getting a vending-machine snack restores 35 Hunger.
+
 ## School stats
 
 Each subject has its own grade from 0 to 100. Event odds use these grade ranks:

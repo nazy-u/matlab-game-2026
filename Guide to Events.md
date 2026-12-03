@@ -9,12 +9,15 @@ Each day starts in the hallway, then runs Math, English, History, and Science.
 Day 1 starts at home at 6:00 AM; going to school advances the clock to 8:00 AM.
 At school arrival and between classes, choose to linger for a random hallway
 event or go straight to the next class. Hallway choices take 15 minutes and
-class activities take 45 minutes. After the last class, the player has up to
-two hours for after-school activities or hallway events before heading home.
-At home, the player can study up to three times or sleep; sleeping advances
-the clock to midnight and starts the next day. Common events have a 75%
-selection chance and rare events have a 25% selection chance when both
-rarities are available. An event's frequency controls when it may appear again.
+class activities take 45 minutes. After the second class, the player gets a
+one-hour lunch break or can skip the meal to linger in the halls or study;
+later classes are shifted by the lunch hour. Hunger decreases by 5 each awake
+hour. After the last class, the player has up to two hours for after-school
+activities or hallway events before heading home. At home, the player can
+study up to three times or sleep; sleeping advances the clock to midnight and
+starts the next day. Common events have a 75% selection chance and rare events
+have a 25% selection chance when both rarities are available. An event's
+frequency controls when it may appear again.
 Completion limits count completed events; a skipped event still starts its
 cooldown.
 
@@ -115,7 +118,7 @@ Choose whether to return the wallet, keep it, or walk away:
 ### The Lucky Vending Machine (Common, Daily)
 
 - Try to get the snack: Charisma and Popularity ranks modify the 50% chance of
-  success. Success gives +5 Hunger, -5 Fatigue; getting caught gives +5 Stress.
+  success. Success gives +35 Hunger, -5 Fatigue; getting caught gives +5 Stress.
 - Skip: no stat change.
 
 ### The Dropped Stack (Common, Daily)
@@ -124,6 +127,16 @@ Choose whether to return the wallet, keep it, or walk away:
 - Return the items: -5 Stress.
 
 The prototype maps `1` to reading the note and `2` to returning the items.
+
+## Lunch
+
+After the second class, the player can spend an hour in the cafeteria or skip
+the meal and use the lunch period to linger in the halls or study. Sitting
+alone in the cafeteria gives +35 Hunger. Sitting with clubmates gives
++3 Popularity when Club Hangout is unlocked; sitting with the study group gives
++3 Intelligence when Study Group is unlocked. Skipping lunch to study gives
++3 to a chosen subject and +5 Fatigue. Hunger decreases by 5 for each awake
+hour, including the lunch hour.
 
 ### The Wandering Kitten (Rare, Once)
 

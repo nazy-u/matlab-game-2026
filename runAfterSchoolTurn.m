@@ -35,14 +35,14 @@ while currentTime < closingTime
         if newUnlock ~= "" && ~any(unlockedActivities == newUnlock)
             unlockedActivities(end + 1) = newUnlock;
         end
-        currentTime = currentTime + 15;
+        [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
     else
         activity = availableActivities(choice - 2);
         previousStats = stats;
         [stats, outcome] = applyAfterSchoolActivity( ...
             activity, stats, subjects);
         completedActivities(end + 1) = activity;
-        currentTime = currentTime + 60;
+        [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
 
         drawScene(game, classroom());
         title(activity);

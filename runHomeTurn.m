@@ -31,7 +31,7 @@ while true
         studySubject = subjects(choice - 1);
         stats.(studySubject) = min(100, stats.(studySubject) + 3);
         stats.Fatigue = min(100, stats.Fatigue + 5);
-        currentTime = currentTime + 60;
+        [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
         studyCount = studyCount + 1;
         outcome = "You study " + studySubject + " and make progress.";
     end

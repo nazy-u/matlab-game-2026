@@ -14,7 +14,7 @@ hold on
 
 menuText = [
     text(384, 110, 'BLINK!','Color', 'cyan', 'FontSize', 36, 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
-    text(384, 160, 'Your Life. Your Choices.','Color', 'white', 'FontSize', 14, 'HorizontalAlignment', 'center');
+    text(384, 160, 'Gone Before You Know It.','Color', 'white', 'FontSize', 14, 'HorizontalAlignment', 'center');
     text(384, 365, '[1] START GAME', 'Color', 'cyan', 'FontSize', 18, 'HorizontalAlignment', 'center');
     text(384, 435, '[2] EXIT GAME', 'Color', 'white', 'FontSize', 16, 'HorizontalAlignment', 'center')
 
@@ -40,10 +40,10 @@ stats = struct(...
     'Hunger', 100, ...
     'Fatigue', 0, ...
     'Stress', 0, ...
-    'Math', 60, ...
-    'English', 60, ...
-    'History', 60, ...
-    'Science', 60, ...
+    'Math', 50, ...
+    'English', 50, ...
+    'History', 50, ...
+    'Science', 50, ...
     'Intelligence', 50, ...
     'Charisma', 50, ...
     'Popularity', 50);
@@ -89,10 +89,12 @@ end
 drawScene(game, homeScene());
 title("Home");
 tutorialPages = [
-    "Welcome! You'll spend a school week living a student's day. Your goal is to finish with at least a B in Math, English, History, and Science.";
-    "Keep an eye on Stress and Fatigue while working toward your grades. Your daily stats are shown on the side.";
+    "Welcome! You've stepped into a time machine, and you're back in high school! Think you can make it through another week?";
+    "Your goal is to finish with at least a B in Math, English, History, and Science, but you can do better than that.";
+    "Keep an eye on Hunger, Stress, and Fatigue while working toward your grades. Hunger drops by 5 each hour you're awake.";
     "Press 9 to switch to Subjects and Skills and check your raw scores in each class.";
-    "Each class activity takes 45 minutes and each hallway activity takes 15. School starts at 8:00 AM, and the day ends at 12:00 AM. Plan your time carefully.";
+    "Each class activity takes 45 minutes and each hallway activity takes 15. School starts at 8:00 AM, and the day ends at 12:00 AM. Plan your time carefully!";
+    "After your second class, choose the cafeteria or use the lunch hour to study or linger in the halls.";
     "At the end of the week, you'll see all your stats and how you did."
 ];
 
@@ -125,7 +127,7 @@ while true
         break
     end
 end
-currentTime = 8 * 60;
+[stats, currentTime] = advanceGameTime(stats, currentTime, 2 * 60);
 set(statsPanel, 'String', ...
     statsSummary(stats, currentDay, currentTime, showAllStats));
 
@@ -143,7 +145,7 @@ while currentDay <= totalDays
     if newUnlock ~= ""
         unlockedActivities(end + 1) = newUnlock;
     end
-    currentTime = currentTime + 15;
+    [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
     firstHallwayVisit = false;
 
     for i = 1:length(subjects)
@@ -157,9 +159,17 @@ while currentDay <= totalDays
             unlockedActivities(end + 1) = newUnlock;
         end
 
-        currentTime = currentTime + 45;
+        [stats, currentTime] = advanceGameTime(stats, currentTime, 45);
 
-        if i < length(subjects)
+        if i == 2
+            [hallwayEvents, stats, showAllStats, currentTime, newUnlock] = ...
+                runLunchTurn(game, hallwayEvents, currentDay, currentTime, ...
+                subjects, stats, statsPanel, storyPanel, choicePanels, ...
+                showAllStats, unlockedActivities);
+            if newUnlock ~= ""
+                unlockedActivities(end + 1) = newUnlock;
+            end
+        elseif i < length(subjects)
             [hallwayEvents, stats, showAllStats, newUnlock] = runHallwayTurn( ...
                 game, hallwayEvents, currentDay, currentTime, ...
                 subjects(i + 1), stats, statsPanel, storyPanel, ...
@@ -167,7 +177,7 @@ while currentDay <= totalDays
             if newUnlock ~= ""
                 unlockedActivities(end + 1) = newUnlock;
             end
-            currentTime = currentTime + 15;
+            [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
         end
     end
 

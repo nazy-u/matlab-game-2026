@@ -142,7 +142,7 @@ elseif name == "The Jammed Locker"
 elseif name == "The Lucky Vending Machine"
     if choice == 1
         if rand < eventSuccessChance(stats, ["Charisma", "Popularity"])
-            stats.Hunger = min(100, stats.Hunger + 5);
+            stats.Hunger = min(100, stats.Hunger + 35);
             stats.Fatigue = max(0, stats.Fatigue - 5);
             outcome = "The snack drops into the tray before the teacher looks over.";
         else
