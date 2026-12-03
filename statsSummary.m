@@ -3,10 +3,10 @@ if showAllStats
     groupNames = {'Subjects:', 'Skills:'};
     groups = {{'Math', 'English', 'History', 'Science'}, ...
         {'Intelligence', 'Charisma', 'Popularity'}};
-    lines = {'SUBJECTS & SKILLS'; ''};
+    lines = {};
 else
     title = 'DAILY STATS';
-    groupNames = {'HEALTH & NEEDS'};
+    groupNames = {''};
     groups = {{'Health', 'Hunger', 'Fatigue', 'Stress'}};
     lines = {title; sprintf('Day %d: %s', currentDay, formatGameTime(currentTime)); ''};
 end
@@ -15,7 +15,9 @@ for group = 1:length(groups)
     if group > 1
         lines{end + 1, 1} = '';
     end
-    lines{end + 1, 1} = groupNames{group};
+    if ~isempty(groupNames{group})
+        lines{end + 1, 1} = groupNames{group};
+    end
 
     fields = groups{group};
     for i = 1:length(fields)
