@@ -11,10 +11,11 @@ while true
         statsSummary(stats, day, currentTime, showAllStats));
     set(choicePanels, 'Visible', 'off');
 
-    studySubject = lowestSubject(stats, subjects);
     options = "Sleep";
     if studyCount < 3
-        options(2) = "Study " + studySubject;
+        for i = 1:length(subjects)
+            options(i + 1) = "Study " + subjects(i);
+        end
     end
     [choice, showAllStats] = getMenuChoice( ...
         game, "You're home for the night. What would you like to do?", ...
@@ -27,6 +28,7 @@ while true
         currentTime = 24 * 60;
         outcome = "You get a full night's sleep and feel more rested.";
     else
+        studySubject = subjects(choice - 1);
         stats.(studySubject) = min(100, stats.(studySubject) + 3);
         stats.Fatigue = min(100, stats.Fatigue + 5);
         currentTime = currentTime + 60;
@@ -47,14 +49,6 @@ while true
         break
     end
 end
-end
-function subject = lowestSubject(stats, subjects)
-values = zeros(1, length(subjects));
-for i = 1:length(subjects)
-    values(i) = stats.(subjects(i));
-end
-[~, index] = min(values);
-subject = subjects(index);
 end
 
 function showAllStats = waitForContinue( ...

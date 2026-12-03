@@ -18,9 +18,9 @@ and Science. At school arrival and between classes, choose to linger for a
 random event or go straight to the next class; either choice takes 15 minutes.
 Classes take 45 minutes. After the last class, spend up to two hours on
 unlocked after-school activities or hallway events, then head home. At home,
-study the lowest subject up to three times or sleep to advance to midnight and
-start the next day. Press `9` to switch the stats panel between daily stats and
-the Subjects/Skills view.
+choose which subject to study up to three times or sleep to advance to midnight
+and start the next day. Press `9` to switch the stats panel between daily stats
+and the Subjects/Skills view.
 
 ## File structure
 

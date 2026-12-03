@@ -145,5 +145,6 @@ that day. Each activity takes one hour and can be done once per evening:
 - **Kitten Care:** +5 Charisma, +5 Fatigue, -5 Stress.
 - **Club Hangout:** +5 Popularity, +5 Fatigue, -5 Stress.
 
-At home, studying adds +3 to the lowest subject grade and +5 Fatigue, up to
-three times per night. Sleeping reduces Fatigue by 30 and Stress by 20.
+At home, choose any subject to study. Each study adds +3 to that subject's
+grade and +5 Fatigue, up to three times per night. Sleeping reduces Fatigue by
+30 and Stress by 20.
