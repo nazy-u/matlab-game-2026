@@ -11,7 +11,7 @@ These values are kept between events and stay between 0 and 100:
 | Fatigue | 20 | How tired the player is |
 | Stress | 30 | How stressed the player is |
 
-Money is shown with cumulative stats and is not capped.
+Money is tracked separately and is not capped.
 
 ## School stats
 
@@ -37,8 +37,8 @@ These are cumulative skills that affect selected event outcomes:
 The game starts each at 50.
 
 Press **9** during an event to switch the side panel between daily stats and
-**Academics & Skills**. That view groups all four subject grades separately
-from cumulative skills and Money.
+the **Subjects** and **Skills** view. The alternate view shows the four
+subject grades and cumulative skills without the day/time, Health, or Money.
 
 For Intelligence, Popularity, and Charisma, event odds use these ranks:
 

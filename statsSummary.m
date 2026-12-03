@@ -1,16 +1,15 @@
 function text = statsSummary(stats, currentDay, currentTime, showAllStats, previousStats)
 if showAllStats
-    title = 'ACADEMICS & SKILLS';
-    groupNames = {'SUBJECT GRADES', 'SKILLS & MONEY'};
+    groupNames = {'Subjects:', 'Skills:'};
     groups = {{'Math', 'English', 'History', 'Science'}, ...
-        {'Intelligence', 'Charisma', 'Popularity', 'Money'}};
+        {'Intelligence', 'Charisma', 'Popularity'}};
+    lines = {sprintf('Day %d', currentDay); ''};
 else
     title = 'DAILY STATS';
     groupNames = {'HEALTH & NEEDS'};
     groups = {{'Health', 'Hunger', 'Fatigue', 'Stress'}};
+    lines = {title; sprintf('Day %d: %s', currentDay, formatGameTime(currentTime)); ''};
 end
-
-lines = {title; sprintf('Day %d: %s', currentDay, formatGameTime(currentTime)); ''};
 
 for group = 1:length(groups)
     if group > 1
