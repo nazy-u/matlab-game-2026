@@ -25,7 +25,7 @@ while true
         error('Event "%s" must have at least one choice.', event.Name);
     end
 
-    set(storyPanel, 'String', event.Name + newline + newline + event.Story);
+    set(storyPanel, 'String', event.Name + newline + event.Story);
     for i = 1:3
         if i <= length(choices)
             set(choicePanels(i), 'String', i + ". " + choices(i), 'Visible', 'on');
