@@ -29,7 +29,8 @@ view.
 
 - `main.m` - shows the title screen, creates the stats, and runs the five-day
   subject schedule.
-- `BlinkEnd.m` - shows the ending after the tracked five-day school week.
+- `BlinkEnd.m` - shows the final subject letter grades, daily stats, and skills
+  across Continue-based pages after the five-day school week.
 - `homeScene.m` - returns the tiled layout for the player's home.
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
 - `lunchRoom.m` - returns the lunchroom scene layout.
