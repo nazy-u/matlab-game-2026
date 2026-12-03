@@ -49,7 +49,7 @@ stats = struct(...
     'Popularity', 50);
 
 currentDay = 1;
-currentTime = 8 * 60;
+currentTime = 6 * 60;
 showAllStats = false;
 totalDays = 5;
 statsPanel = annotation(game.my_figure, 'textbox', [0.025, 0.48, 0.2, 0.46], ...
@@ -85,6 +85,49 @@ for i = 1:3
         'EdgeColor', 'white', ...
         'Visible', 'off');
 end
+
+drawScene(game, home());
+title("Home");
+tutorialPages = [
+    "Welcome! You'll spend a school week living a student's day. Your goal is to finish with at least a B in Math, English, History, and Science.";
+    "Keep an eye on Stress and Fatigue while working toward your grades. Your daily stats are shown on the side.";
+    "Press 9 to switch to Subjects and Skills and check your raw scores in each class.";
+    "Each class activity takes 45 minutes and each hallway activity takes 15. School starts at 8:00 AM and ends at 12:00 PM sharp, so plan your time carefully.";
+    "At the end of the week, you'll see all your stats and how you did."
+];
+
+for i = 1:length(tutorialPages)
+    set(storyPanel, 'String', tutorialPages(i));
+    set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
+    set(choicePanels(2:3), 'Visible', 'off');
+    while true
+        key = getKeyboardInput(game);
+        if key == '9'
+            showAllStats = ~showAllStats;
+            set(statsPanel, 'String', ...
+                statsSummary(stats, currentDay, currentTime, showAllStats));
+        elseif key == '1'
+            break
+        end
+    end
+end
+
+set(storyPanel, 'String', ...
+    "You finish getting ready. Press Go to school when you're ready to leave.");
+set(choicePanels(1), 'String', "1. Go to school", 'Visible', 'on');
+while true
+    key = getKeyboardInput(game);
+    if key == '9'
+        showAllStats = ~showAllStats;
+        set(statsPanel, 'String', ...
+            statsSummary(stats, currentDay, currentTime, showAllStats));
+    elseif key == '1'
+        break
+    end
+end
+currentTime = 8 * 60;
+set(statsPanel, 'String', ...
+    statsSummary(stats, currentDay, currentTime, showAllStats));
 
 classEvents = createClassEvents();
 hallwayEvents = createSchoolEvents();

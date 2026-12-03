@@ -6,10 +6,11 @@ Events are split into two separate lists and locations:
 - **Hallway events** happen during the hallway scene between classes.
 
 Each day runs Math, English, History, then Science, with one hallway activity
-after each class. The clock starts at 8:00 AM; each class takes 45 minutes and
-each hallway activity takes 15 minutes. Common events have a 75% selection
-chance and rare events have a 25% selection chance when both rarities are
-available. An event's frequency controls when it may appear again.
+after each class. Day 1 starts at home at 6:00 AM; going to school advances
+the clock to 8:00 AM. Each class takes 45 minutes and each hallway activity
+takes 15 minutes, so the school day ends at 12:00 PM. Common events have a 75%
+selection chance and rare events have a 25% selection chance when both rarities
+are available. An event's frequency controls when it may appear again.
 Completion limits count completed events; a skipped event still starts its
 cooldown.
 

@@ -23,6 +23,7 @@ Each subject has its own grade from 0 to 100. Event odds use these grade ranks:
 | 0-40 | D/F |
 
 The game tracks Math, English, History, and Science grades separately.
+The week goal is to finish with at least a B (61 points) in every subject.
 
 ## Cumulative stats
 
