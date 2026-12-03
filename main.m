@@ -86,7 +86,7 @@ for i = 1:3
         'Visible', 'off');
 end
 
-drawScene(game, home());
+drawScene(game, homeScene());
 title("Home");
 tutorialPages = [
     "Welcome! You'll spend a school week living a student's day. Your goal is to finish with at least a B in Math, English, History, and Science.";

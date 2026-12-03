@@ -1,4 +1,4 @@
-function scene = home()
+function scene = homeScene()
 scene = ones(12, 16);
 scene(1,:) = 555;
 scene(12,:) = 555;

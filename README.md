@@ -23,7 +23,7 @@ switch the stats panel between daily stats and the Subjects/Skills view.
 - `main.m` - shows the title screen, creates the stats, and runs the five-day
   subject schedule.
 - `BlinkEnd.m` - shows the ending after the tracked five-day school week.
-- `home.m` - returns the tiled layout for the player's home.
+- `homeScene.m` - returns the tiled layout for the player's home.
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
 - `formatGameTime.m` - turns the current minutes into a readable clock time.
 - `createClassEvents.m` and `createSchoolEvents.m` - define separate event
