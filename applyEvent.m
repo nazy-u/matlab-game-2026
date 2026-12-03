@@ -4,8 +4,8 @@ function [stats, outcome] = applyEvent(name, choice, stats, place, subject)
 outcome = "";
 subject = char(subject);
 
-if strcmp(name, "Nothing Happens")
-    if strcmp(place, "Classroom")
+if name == "Nothing Happens"
+    if place == "Classroom"
         if choice == 1
             stats.(subject) = min(100, stats.(subject) + 3);
             outcome = "You follow the lesson and catch an important detail.";
@@ -20,7 +20,7 @@ if strcmp(name, "Nothing Happens")
         outcome = "You take a quiet breather before the bell.";
     end
 
-elseif strcmp(name, "The Pop Quiz")
+elseif name == "The Pop Quiz"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
         if rand < eventSuccessChance(stats, [string(subject), "Intelligence"])
@@ -35,7 +35,7 @@ elseif strcmp(name, "The Pop Quiz")
         outcome = "You take the quiz at an easy pace and pick up a few points.";
     end
 
-elseif strcmp(name, "Nodding Off")
+elseif name == "Nodding Off"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
         stats.(subject) = min(100, stats.(subject) + 3);
@@ -46,7 +46,7 @@ elseif strcmp(name, "Nodding Off")
         outcome = "You rest your head for a moment and wake feeling refreshed.";
     end
 
-elseif strcmp(name, "The Group Project")
+elseif name == "The Group Project"
     if choice == 1
         stats.(subject) = min(100, stats.(subject) + 5);
         if rand < eventSuccessChance(stats, ...
@@ -68,7 +68,7 @@ elseif strcmp(name, "The Group Project")
         outcome = "You step away from the argument and leave the project for now.";
     end
 
-elseif strcmp(name, "The Surprise Presentation")
+elseif name == "The Surprise Presentation"
     if choice == 1
         if rand < eventSuccessChance(stats, ...
                 ["Charisma", "Intelligence", string(subject)])
@@ -84,7 +84,7 @@ elseif strcmp(name, "The Surprise Presentation")
         outcome = "You decide not to present and quietly return to your seat.";
     end
 
-elseif strcmp(name, "The Struggling Classmate")
+elseif name == "The Struggling Classmate"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
         outcome = "You walk your classmate through the lesson until it clicks.";
@@ -92,7 +92,7 @@ elseif strcmp(name, "The Struggling Classmate")
         outcome = "You apologize and head to class, leaving them to find another time to study.";
     end
 
-elseif strcmp(name, "The Lost Item")
+elseif name == "The Lost Item"
     if choice == 1
         stats.Popularity = min(100, stats.Popularity + 3);
         outcome = "You bring the wallet to the office, where its owner can find it.";
@@ -108,7 +108,7 @@ elseif strcmp(name, "The Lost Item")
         outcome = "You leave the wallet where it is and keep walking.";
     end
 
-elseif strcmp(name, "The Lost Assignment")
+elseif name == "The Lost Assignment"
     if choice == 1
         stats.(subject) = min(100, stats.(subject) + 5);
         stats.Stress = min(100, stats.Stress + 5);
@@ -118,7 +118,7 @@ elseif strcmp(name, "The Lost Assignment")
         outcome = "You return the assignment before its owner gets too far.";
     end
 
-elseif strcmp(name, "The Jammed Locker")
+elseif name == "The Jammed Locker"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 3);
         if rand < 0.5
@@ -131,7 +131,7 @@ elseif strcmp(name, "The Jammed Locker")
         outcome = "You leave the student to handle the jammed locker.";
     end
 
-elseif strcmp(name, "The Lucky Vending Machine")
+elseif name == "The Lucky Vending Machine"
     if choice == 1
         if rand < eventSuccessChance(stats, ["Charisma", "Popularity"])
             stats.Hunger = min(100, stats.Hunger + 5);
@@ -145,7 +145,7 @@ elseif strcmp(name, "The Lucky Vending Machine")
         outcome = "You leave the snack in the machine and head to class.";
     end
 
-elseif strcmp(name, "The Dropped Stack")
+elseif name == "The Dropped Stack"
     if choice == 1
         stats.(subject) = min(100, stats.(subject) + 5);
         stats.Stress = min(100, stats.Stress + 3);
@@ -155,7 +155,7 @@ elseif strcmp(name, "The Dropped Stack")
         outcome = "You hand the books back without reading the note.";
     end
 
-elseif strcmp(name, "The Wandering Kitten")
+elseif name == "The Wandering Kitten"
     if choice == 1
         stats.Stress = max(0, stats.Stress - 5);
         stats.Fatigue = max(0, stats.Fatigue - 5);
@@ -165,7 +165,7 @@ elseif strcmp(name, "The Wandering Kitten")
         outcome = "You leave the kitten's hiding place undisturbed and head back.";
     end
 
-elseif strcmp(name, "The Desperate Club Leader")
+elseif name == "The Desperate Club Leader"
     if choice == 1
         stats.Popularity = min(100, stats.Popularity + 3);
         outcome = "You agree to join, and the club leader welcomes you aboard.";

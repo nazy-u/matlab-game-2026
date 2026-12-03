@@ -16,7 +16,7 @@ while true
     choiceNumbers = 1:length(choices);
 
     waitChoice = find(choices == "Wait", 1);
-    canReroll = strcmp(event.Name, "Nothing Happens") && ~isempty(waitChoice);
+    canReroll = event.Name == "Nothing Happens" && ~isempty(waitChoice);
     if canReroll && waitRerolls < 3
         choices(waitChoice) = "Wait (reroll " + (waitRerolls + 1) + "/3)";
     elseif canReroll
@@ -41,7 +41,7 @@ while true
     choiceIndex = 0;
     while ~any(choiceIndex == 1:length(choices))
         key = getKeyboardInput(game);
-        if strcmp(key, '9')
+        if key == '9'
             showAllStats = ~showAllStats;
             set(statsPanel, 'String', ...
                 statsSummary(stats, day, currentTime, showAllStats));
@@ -60,9 +60,9 @@ while true
 end
 
 completed = selectedChoice == 1 || ...
-    (selectedChoice == 2 && any(strcmp(event.Name, ...
+    (selectedChoice == 2 && any(event.Name == ...
     ["The Group Project", "The Lost Item", "The Lost Assignment", ...
-    "The Dropped Stack", "Nodding Off", "The Pop Quiz"])));
+    "The Dropped Stack", "Nodding Off", "The Pop Quiz"]));
 previousStats = stats;
 selectedLabel = choices(choiceIndex);
 [stats, outcome] = applyEvent( ...
@@ -100,11 +100,11 @@ function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true
     key = getKeyboardInput(game);
-    if strcmp(key, '9')
+    if key == '9'
         showAllStats = ~showAllStats;
         set(statsPanel, 'String', ...
             statsSummary(stats, day, currentTime, showAllStats));
-    elseif strcmp(key, '1')
+    elseif key == '1'
         break
     end
 end
@@ -114,19 +114,19 @@ function text = eventOddsText(eventName, choiceNumbers, stats, subject)
 successChoice = 0;
 statNames = strings(1, 0);
 
-if strcmp(eventName, "The Pop Quiz")
+if eventName == "The Pop Quiz"
     successChoice = 1;
     statNames = [subject, "Intelligence"];
-elseif strcmp(eventName, "The Group Project")
+elseif eventName == "The Group Project"
     successChoice = 1;
     statNames = ["Charisma", "Popularity", "Intelligence"];
-elseif strcmp(eventName, "The Surprise Presentation")
+elseif eventName == "The Surprise Presentation"
     successChoice = 1;
     statNames = ["Charisma", "Intelligence", subject];
-elseif strcmp(eventName, "The Lost Item")
+elseif eventName == "The Lost Item"
     successChoice = 2;
     statNames = "Charisma";
-elseif strcmp(eventName, "The Lucky Vending Machine")
+elseif eventName == "The Lucky Vending Machine"
     successChoice = 1;
     statNames = ["Charisma", "Popularity"];
 end

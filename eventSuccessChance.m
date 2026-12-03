@@ -6,7 +6,8 @@ for i = 1:length(statNames)
     statName = char(statNames(i));
     score = stats.(statName);
 
-    isSchoolGrade = any(strcmp(statName, ["Math", "English", "History", "Science"]));
+    isSchoolGrade = any(string(statName) == ...
+        ["Math", "English", "History", "Science"]);
     if isSchoolGrade
         if score >= 81
             bonus = bonus + 50;
