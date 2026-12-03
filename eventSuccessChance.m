@@ -63,4 +63,5 @@ end
 
 averageBonus = bonus / length(statNames);
 chance = min(1, max(0, 0.5 + averageBonus / 100));
+
 end
