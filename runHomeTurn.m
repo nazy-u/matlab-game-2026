@@ -44,8 +44,10 @@ while true
         "Stats Change: " + describeStatChanges(previousStats, stats));
     set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
     set(choicePanels(2:3), 'Visible', 'off');
-    showAllStats = waitForContinue( ...
-        game, statsPanel, stats, day, currentTime, showAllStats);
+    
+    % Wait for player to press continue, but still let them view their
+    % stats changes
+    showAllStats = waitForContinue(game, statsPanel, stats, day, currentTime, showAllStats);
 
     if choice == 1
         break
@@ -53,15 +55,18 @@ while true
 end
 end
 
-% Waits for Continue while still allowing the player to switch stat views.
+% Waits for Continue while still allowing the player to switch stat views
 function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true
     key = getKeyboardInput(game);
+    
+    % Switch stats panel to alternative
     if key == '9'
         showAllStats = ~showAllStats;
         set(statsPanel, 'String', ...
             statsSummary(stats, day, currentTime, showAllStats));
+    % End the function
     elseif key == '1'
         break
     end
