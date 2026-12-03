@@ -42,6 +42,7 @@ set(game.my_figure, 'Position', [100, 100, 1300, 950]);
 sceneAxes = ancestor(game.my_image, 'axes');
 set(sceneAxes, 'Units', 'normalized', 'Position', [0.24, 0.46, 0.75, 0.52]);
 
+% Array holding all stat values
 stats = struct(...
     'Health', 100, ...
     'Hunger', 100, ...
@@ -110,7 +111,7 @@ tutorialPages = [
     "At the end of the week, you'll see all your stats and how you did."
 ];
 
-% Show each tutorial page until the player presses Continue.
+% Show each tutorial page until the player presses Continue
 for i = 1:length(tutorialPages)
     set(storyPanel, 'String', tutorialPages(i));
     set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
@@ -127,7 +128,7 @@ for i = 1:length(tutorialPages)
     end
 end
 
-% Wait for the player to leave home, then advance from 6 AM to 8 AM.
+% Wait for the player to leave home, then advance time from 6 AM to 8 AM
 set(storyPanel, 'String', ...
     "You finish getting ready. Press Go to school when you're ready to leave.");
 set(choicePanels(1), 'String', "1. Go to school", 'Visible', 'on');
@@ -145,28 +146,37 @@ end
 set(statsPanel, 'String', ...
     statsSummary(stats, currentDay, currentTime, showAllStats));
 
-% Create event lists and track the school order and unlocked activities.
+% Initialize all the random events that can happen
 classEvents = createClassEvents();
 hallwayEvents = createSchoolEvents();
+
+% Initialize the names for the subjects
 subjects = ["Math", "English", "History", "Science"];
+
+% Complete tutorial or not
 firstHallwayVisit = true;
 unlockedActivities = strings(1, 0);
 
-% Repeat the school schedule until all five days are complete.
+% Repeat the school schedule until all five days are complete
 while currentDay <= totalDays
 
-    % Start each day with a hallway choice before the first class.
+    % Start each day with a hallway choice before the first class
     [hallwayEvents, stats, showAllStats, newUnlock] = runHallwayTurn( ...
         game, hallwayEvents, currentDay, currentTime, subjects(1), stats, ...
         statsPanel, storyPanel, choicePanels, showAllStats, firstHallwayVisit);
-    % Save any activity unlocked by an event for later choices.
+
+    % Check if any new activities are unlocked
     if newUnlock ~= ""
+        % Update list with the new activity
         unlockedActivities(end + 1) = newUnlock;
     end
+
+    % Advance time 15 mins
     [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
     firstHallwayVisit = false;
 
-    % Run the four subjects in order, updating stats and time after each.
+    % Run the four subjects in order, updating 
+    % stats and time after each one
     for i = 1:length(subjects)
 
         subject = subjects(i);
@@ -174,35 +184,45 @@ while currentDay <= totalDays
             game, classroom(), classEvents, currentDay, currentTime, ...
             subject, "Classroom", stats, statsPanel, storyPanel, ...
             choicePanels, showAllStats);
+
         if newUnlock ~= ""
             unlockedActivities(end + 1) = newUnlock;
         end
 
+        % Advance time 45 mins
         [stats, currentTime] = advanceGameTime(stats, currentTime, 45);
 
-        % Give the player a one-hour lunch period after the second class.
+        % Give the player a one-hour lunch period after the second class
         if i == 2
             [hallwayEvents, stats, showAllStats, currentTime, newUnlock] = ...
                 runLunchTurn(game, hallwayEvents, currentDay, currentTime, ...
                 subjects, stats, statsPanel, storyPanel, choicePanels, ...
                 showAllStats, unlockedActivities);
+
             if newUnlock ~= ""
                 unlockedActivities(end + 1) = newUnlock;
             end
-        % Add hallway choices between classes, but not after the last class.
+
+        % Add hallway choices between classes, but not after the last class
         elseif i < length(subjects)
+
             [hallwayEvents, stats, showAllStats, newUnlock] = runHallwayTurn( ...
                 game, hallwayEvents, currentDay, currentTime, ...
                 subjects(i + 1), stats, statsPanel, storyPanel, ...
                 choicePanels, showAllStats, false);
+
             if newUnlock ~= ""
                 unlockedActivities(end + 1) = newUnlock;
             end
+
             [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
+
         end
     end
 
-    % After the last class, run after-school choices and the home routine.
+    % After the last class, call runAfterSchoolTurn for choices at home and
+    % load home scene
+
     [hallwayEvents, stats, showAllStats, currentTime, unlockedActivities] = ...
         runAfterSchoolTurn(game, hallwayEvents, currentDay, currentTime, ...
         subjects, stats, statsPanel, storyPanel, choicePanels, ...
@@ -211,10 +231,11 @@ while currentDay <= totalDays
         game, currentDay, currentTime, subjects, stats, statsPanel, ...
         storyPanel, choicePanels, showAllStats);
 
-    % Sleep ends the day; start the next school day at 8 AM.
+    % Increment current day + set time to 8AM again
     currentDay = currentDay + 1;
     currentTime = 8 * 60;
+
 end
 
-% Show the final grades and stats after the last day.
+% Show the final grades and stats after the last day
 BlinkEnd(game, stats, totalDays, storyPanel, choicePanels);
