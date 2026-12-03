@@ -11,30 +11,27 @@ startScene(6,8) = 243;
 
 drawScene(game, startScene);
 hold on
+
 menuText = [
-    text(384, 110, 'BLINK!', ...
-    'Color', 'cyan', 'FontSize', 36, ...
-    'FontWeight', 'bold', ...
-    'HorizontalAlignment', 'center');
-    text(384, 160, 'Your Life. Your Choices.', ...
-    'Color', 'white', 'FontSize', 14, ...
-    'HorizontalAlignment', 'center');
-    text(384, 365, '[1] START GAME', ...
-    'Color', 'cyan', 'FontSize', 18, ...
-    'HorizontalAlignment', 'center');
-    text(384, 435, '[2] EXIT GAME', ...
-    'Color', 'white', 'FontSize', 16, ...
-    'HorizontalAlignment', 'center')
+    text(384, 110, 'BLINK!','Color', 'cyan', 'FontSize', 36, 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
+    text(384, 160, 'Your Life. Your Choices.','Color', 'white', 'FontSize', 14, 'HorizontalAlignment', 'center');
+    text(384, 365, '[1] START GAME', 'Color', 'cyan', 'FontSize', 18, 'HorizontalAlignment', 'center');
+    text(384, 435, '[2] EXIT GAME', 'Color', 'white', 'FontSize', 16, 'HorizontalAlignment', 'center')
+
 ];
+
+
 hold off
 
 choice = getKeyboardInput(game);
+
 if choice ~= '1'
     return
 end
-delete(menuText);
 
+delete(menuText);
 set(game.my_figure, 'Position', [100, 100, 1300, 950]);
+
 sceneAxes = ancestor(game.my_image, 'axes');
 set(sceneAxes, 'Units', 'normalized', 'Position', [0.24, 0.46, 0.75, 0.52]);
 
@@ -93,23 +90,31 @@ classEvents = createClassEvents();
 hallwayEvents = createSchoolEvents();
 
 while currentDay <= totalDays
+
     subjects = ["Math", "English", "History", "Science"];
+
     for i = 1:length(subjects)
+
         subject = subjects(i);
         [classEvents, stats, showAllStats] = runEventTurn( ...
             game, classroom(), classEvents, currentDay, currentTime, ...
             subject, "Classroom", stats, statsPanel, storyPanel, ...
             choicePanels, showAllStats);
+
         currentTime = currentTime + 45;
 
         [hallwayEvents, stats, showAllStats] = runEventTurn( ...
             game, hallway(), hallwayEvents, currentDay, currentTime, ...
             subject, "Hallway", stats, statsPanel, storyPanel, ...
             choicePanels, showAllStats);
+
         currentTime = currentTime + 15;
     end
+
+    % Increment the day & time
     currentDay = currentDay + 1;
     currentTime = 8 * 60;
 end
 
+% Show the end screen and send your stats
 BlinkEnd(game, stats, totalDays, storyPanel, choicePanels);

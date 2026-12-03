@@ -1,4 +1,6 @@
+% Event handler, handles all the stats and dialogue options
 function [stats, outcome] = applyEvent(name, choice, stats, place, subject)
+
 outcome = "";
 subject = char(subject);
 
