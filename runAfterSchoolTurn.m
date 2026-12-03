@@ -1,7 +1,11 @@
+% Runs the evening hallway/activity loop and returns its updated game state.
+% Inputs include unlocked activities; outputs include any new unlocks.
 function [events, stats, showAllStats, currentTime, unlockedActivities] = ...
     runAfterSchoolTurn(game, events, day, currentTime, subjects, stats, ...
     statsPanel, storyPanel, choicePanels, showAllStats, unlockedActivities)
+% The school closes two hours after the last class ends.
 closingTime = currentTime + 120;
+% Track activities used tonight so each unlocked activity is offered once.
 completedActivities = strings(1, 0);
 wentHomeEarly = false;
 
@@ -15,6 +19,7 @@ while currentTime < closingTime
 
     availableActivities = unlockedActivities( ...
         ~ismember(unlockedActivities, completedActivities));
+    % Do not offer an activity if there is not a full hour left to finish it.
     if closingTime - currentTime < 60
         availableActivities = strings(1, 0);
     end
@@ -28,6 +33,7 @@ while currentTime < closingTime
         wentHomeEarly = true;
         break
     elseif choice == 2
+        % Lingering triggers a hallway event and costs 15 minutes.
         nextSubject = lowestSubject(stats, subjects);
         [events, stats, showAllStats, newUnlock] = runEventTurn( ...
             game, hallway(), events, day, currentTime, nextSubject, ...
@@ -37,6 +43,7 @@ while currentTime < closingTime
         end
         [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
     else
+        % The remaining menu numbers select an unlocked activity.
         activity = availableActivities(choice - 2);
         previousStats = stats;
         [stats, outcome] = applyAfterSchoolActivity( ...
@@ -58,6 +65,7 @@ while currentTime < closingTime
     end
 end
 
+% After leaving or closing time, send the player home to choose sleep/study.
 drawScene(game, homeScene());
 title("Home");
 set(gca, 'XTick', [], 'YTick', []);
@@ -75,6 +83,7 @@ showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats);
 end
 
+% Applies the rewards and costs for the selected after-school activity.
 function [stats, outcome] = applyAfterSchoolActivity(activity, stats, subjects)
 if activity == "Study Group"
     subject = lowestSubject(stats, subjects);
@@ -97,6 +106,7 @@ else
 end
 end
 
+% Finds which subject currently has the smallest grade.
 function subject = lowestSubject(stats, subjects)
 values = zeros(1, length(subjects));
 for i = 1:length(subjects)
@@ -106,11 +116,13 @@ end
 subject = subjects(index);
 end
 
+% Displays the single Continue option used after an activity.
 function showContinueChoice(choicePanels)
 set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
 set(choicePanels(2:3), 'Visible', 'off');
 end
 
+% Waits for Continue and keeps the stats-panel toggle available.
 function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true

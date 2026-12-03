@@ -1,3 +1,4 @@
+% Runs the lunch choice and returns updated game state, including any event unlock.
 function [events, stats, showAllStats, currentTime, newUnlock] = ...
     runLunchTurn(game, events, day, currentTime, subjects, stats, ...
     statsPanel, storyPanel, choicePanels, showAllStats, unlockedActivities)
@@ -25,6 +26,7 @@ else
 end
 end
 
+% Runs cafeteria seating, applying meal hunger and any unlocked group bonus.
 function [stats, showAllStats, currentTime] = runCafeteriaLunch( ...
     game, day, currentTime, stats, statsPanel, storyPanel, choicePanels, ...
     showAllStats, unlockedActivities)
@@ -60,6 +62,7 @@ showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...
     storyPanel, choicePanels, showAllStats, previousStats, outcome);
 end
 
+% Uses the lunch hour for a hallway event or a chosen-subject study.
 function [events, stats, showAllStats, currentTime, newUnlock] = ...
     runSkippedLunch(game, events, day, currentTime, subjects, stats, ...
     statsPanel, storyPanel, choicePanels, showAllStats)
@@ -92,6 +95,7 @@ else
 end
 end
 
+% Shows an action result and the stat differences before returning to the menu.
 function showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...
     storyPanel, choicePanels, showAllStats, previousStats, outcome)
 set(statsPanel, 'String', ...
@@ -104,6 +108,7 @@ showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats);
 end
 
+% Waits for Continue; 9 switches the side panel between stat views.
 function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true

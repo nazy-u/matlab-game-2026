@@ -1,3 +1,5 @@
+% Lets the player study a chosen subject up to three times or sleep.
+% Returns the updated stats, stats-panel mode, and clock time to main.
 function [stats, showAllStats, currentTime] = runHomeTurn( ...
     game, day, currentTime, subjects, stats, statsPanel, storyPanel, ...
     choicePanels, showAllStats)
@@ -51,6 +53,7 @@ while true
 end
 end
 
+% Waits for Continue while still allowing the player to switch stat views.
 function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true
