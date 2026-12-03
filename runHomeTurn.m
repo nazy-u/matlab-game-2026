@@ -1,5 +1,5 @@
-% Lets the player study a chosen subject up to three times or sleep.
-% Returns the updated stats, stats-panel mode, and clock time to main.
+% Lets the player study a chosen subject up to three times or sleep
+% Returns the updated stats, stats-panel mode, and clock time to main
 function [stats, showAllStats, currentTime] = runHomeTurn( ...
     game, day, currentTime, subjects, stats, statsPanel, storyPanel, ...
     choicePanels, showAllStats)
