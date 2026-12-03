@@ -16,8 +16,11 @@ You begin at home at 6:00 AM and read a short tutorial before going to school
 at 8:00 AM. Each day starts in the hallway, then runs Math, English, History,
 and Science. At school arrival and between classes, choose to linger for a
 random event or go straight to the next class; either choice takes 15 minutes.
-Classes take 45 minutes, so each school day ends at noon. Press `9` to switch
-the stats panel between daily stats and the Subjects/Skills view.
+Classes take 45 minutes. After the last class, spend up to two hours on
+unlocked after-school activities or hallway events, then head home. At home,
+study the lowest subject up to three times or sleep to advance to midnight and
+start the next day. Press `9` to switch the stats panel between daily stats and
+the Subjects/Skills view.
 
 ## File structure
 
@@ -34,6 +37,10 @@ the stats panel between daily stats and the Subjects/Skills view.
   Continue prompts, and updates stats.
 - `runHallwayTurn.m` - lets the player linger for a hallway event or skip
   straight to the next class.
+- `runAfterSchoolTurn.m` and `runHomeTurn.m` - handle after-school choices,
+  unlocked activities, studying, and sleep.
+- `getMenuChoice.m` - displays a numbered text menu and reads the player's choice.
+- `describeStatChanges.m` - lists the stats changed by an action.
 - For `Nothing Happens` in either location, choosing `Wait` rerolls the event
   up to three times. After that, `Wait` is hidden and the other choices remain.
 - To customize an event, edit its story and `Choice1`, `Choice2`, or `Choice3`

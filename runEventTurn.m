@@ -1,6 +1,7 @@
-function [events, stats, showAllStats] = runEventTurn( ...
+function [events, stats, showAllStats, newUnlock] = runEventTurn( ...
     game, scene, events, day, currentTime, subject, place, stats, ...
     statsPanel, storyPanel, choicePanels, showAllStats)
+newUnlock = "";
 event = triggerRandomEvent(events, day);
 waitRerolls = 0;
 
@@ -68,6 +69,15 @@ selectedLabel = choices(choiceIndex);
 [stats, outcome] = applyEvent( ...
     event.Name, selectedChoice, stats, place, subject);
 events = completeEvent(events, event, day, completed);
+if selectedChoice == 1
+    if event.Name == "The Struggling Classmate"
+        newUnlock = "Study Group";
+    elseif event.Name == "The Wandering Kitten"
+        newUnlock = "Kitten Care";
+    elseif event.Name == "The Desperate Club Leader"
+        newUnlock = "Club Hangout";
+    end
+end
 
 drawScene(game, scene);
 set(storyPanel, 'String', "You Chose: " + selectedLabel + ...
@@ -76,10 +86,14 @@ showContinueChoice(choicePanels);
 showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats);
 
-if ~isequal(previousStats, stats)
+if ~isequal(previousStats, stats) || newUnlock ~= ""
     set(statsPanel, 'String', statsSummary( ...
         stats, day, currentTime, showAllStats, previousStats));
-    changeText = describeChanges(previousStats, stats);
+    changeText = describeStatChanges(previousStats, stats);
+    if newUnlock ~= ""
+        changeText = changeText + newline + ...
+            "Unlocked after-school activity: " + newUnlock;
+    end
     set(storyPanel, 'String', "You Chose: " + selectedLabel + ...
         newline + newline + "Stats Change: " + changeText);
     showAllStats = waitForContinue( ...
@@ -158,23 +172,4 @@ end
 
 text = newline + strjoin(rankDetails, " | ") + ...
     newline + "Success odds: " + percentage + "%. " + description;
-end
-
-function text = describeChanges(previousStats, stats)
-fields = fieldnames(stats);
-changes = {};
-
-for i = 1:length(fields)
-    name = fields{i};
-    change = stats.(name) - previousStats.(name);
-    if change ~= 0
-        changes{end + 1} = sprintf('%s: %+g', name, change);
-    end
-end
-
-if isempty(changes)
-    text = "No stats changed.";
-else
-    text = strjoin(changes, " | ");
-end
 end

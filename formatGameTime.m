@@ -1,5 +1,5 @@
 function text = formatGameTime(minutes)
-hour = floor(minutes / 60);
+hour = mod(floor(minutes / 60), 24);
 minute = mod(minutes, 60);
 
 if hour < 12
@@ -8,6 +8,9 @@ else
     period = 'PM';
 end
 
-hour = mod(hour - 1, 12) + 1;
+hour = mod(hour, 12);
+if hour == 0
+    hour = 12;
+end
 text = sprintf('%d:%02d %s', hour, minute, period);
 end

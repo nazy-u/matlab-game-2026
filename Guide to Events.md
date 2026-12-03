@@ -9,10 +9,12 @@ Each day starts in the hallway, then runs Math, English, History, and Science.
 Day 1 starts at home at 6:00 AM; going to school advances the clock to 8:00 AM.
 At school arrival and between classes, choose to linger for a random hallway
 event or go straight to the next class. Hallway choices take 15 minutes and
-class activities take 45 minutes, so each school day ends at 12:00 PM. Common
-events have a 75% selection chance and rare events have a 25% selection chance
-when both rarities are available. An event's frequency controls when it may
-appear again.
+class activities take 45 minutes. After the last class, the player has up to
+two hours for after-school activities or hallway events before heading home.
+At home, the player can study up to three times or sleep; sleeping advances
+the clock to midnight and starts the next day. Common events have a 75%
+selection chance and rare events have a 25% selection chance when both
+rarities are available. An event's frequency controls when it may appear again.
 Completion limits count completed events; a skipped event still starts its
 cooldown.
 
@@ -77,11 +79,8 @@ total:
 
 ### The Struggling Classmate (Rare, Once)
 
-- Help them: +5 Fatigue and unlock the planned Study Group activity.
+- Help them: +5 Fatigue and unlock the Study Group activity.
 - Skip: no stat change.
-
-The prototype records this event but does not yet include the Study Group
-activity.
 
 ## Hallway events
 
@@ -128,22 +127,23 @@ The prototype maps `1` to reading the note and `2` to returning the items.
 
 ### The Wandering Kitten (Rare, Once)
 
-- Investigate: -5 Stress, -5 Fatigue, -5 Hunger; unlock the planned Kitten
+- Investigate: -5 Stress, -5 Fatigue, -5 Hunger; unlock the Kitten Care
   activity.
 - Skip: no stat change.
 
-The prototype records the event but does not yet include the follow-up activity.
-
 ### The Desperate Club Leader (Rare, Once)
 
-- Join the club to unlock the planned Club Hangout activity.
+- Join the club to unlock the Club Hangout activity.
 - Skip: no stat change.
 
-The prototype records the event but does not yet include the follow-up activity.
+## After-school activities
 
-## Future activities
+Completing the helpful choice in each event unlocks its activity for later
+that day. Each activity takes one hour and can be done once per evening:
 
-These activities are design ideas and are not currently in the game:
+- **Study Group:** +3 to the lowest subject grade, +5 Fatigue.
+- **Kitten Care:** +5 Charisma, +5 Fatigue, -5 Stress.
+- **Club Hangout:** +5 Popularity, +5 Fatigue, -5 Stress.
 
-- **Study Group:** +5 to the current subject grade, +5 Fatigue.
-- **Club Hangout:** -5 Stress, -5 Fatigue.
+At home, studying adds +3 to the lowest subject grade and +5 Fatigue, up to
+three times per night. Sleeping reduces Fatigue by 30 and Stress by 20.

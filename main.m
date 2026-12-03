@@ -92,7 +92,7 @@ tutorialPages = [
     "Welcome! You'll spend a school week living a student's day. Your goal is to finish with at least a B in Math, English, History, and Science.";
     "Keep an eye on Stress and Fatigue while working toward your grades. Your daily stats are shown on the side.";
     "Press 9 to switch to Subjects and Skills and check your raw scores in each class.";
-    "Each class activity takes 45 minutes and each hallway activity takes 15. School starts at 8:00 AM and ends at 12:00 PM sharp, so plan your time carefully.";
+    "Each class activity takes 45 minutes and each hallway activity takes 15. School starts at 8:00 AM, and the day ends at 12:00 AM. Plan your time carefully.";
     "At the end of the week, you'll see all your stats and how you did."
 ];
 
@@ -133,35 +133,52 @@ classEvents = createClassEvents();
 hallwayEvents = createSchoolEvents();
 subjects = ["Math", "English", "History", "Science"];
 firstHallwayVisit = true;
+unlockedActivities = strings(1, 0);
 
 while currentDay <= totalDays
 
-    [hallwayEvents, stats, showAllStats] = runHallwayTurn( ...
+    [hallwayEvents, stats, showAllStats, newUnlock] = runHallwayTurn( ...
         game, hallwayEvents, currentDay, currentTime, subjects(1), stats, ...
         statsPanel, storyPanel, choicePanels, showAllStats, firstHallwayVisit);
+    if newUnlock ~= ""
+        unlockedActivities(end + 1) = newUnlock;
+    end
     currentTime = currentTime + 15;
     firstHallwayVisit = false;
 
     for i = 1:length(subjects)
 
         subject = subjects(i);
-        [classEvents, stats, showAllStats] = runEventTurn( ...
+        [classEvents, stats, showAllStats, newUnlock] = runEventTurn( ...
             game, classroom(), classEvents, currentDay, currentTime, ...
             subject, "Classroom", stats, statsPanel, storyPanel, ...
             choicePanels, showAllStats);
+        if newUnlock ~= ""
+            unlockedActivities(end + 1) = newUnlock;
+        end
 
         currentTime = currentTime + 45;
 
         if i < length(subjects)
-            [hallwayEvents, stats, showAllStats] = runHallwayTurn( ...
+            [hallwayEvents, stats, showAllStats, newUnlock] = runHallwayTurn( ...
                 game, hallwayEvents, currentDay, currentTime, ...
                 subjects(i + 1), stats, statsPanel, storyPanel, ...
                 choicePanels, showAllStats, false);
+            if newUnlock ~= ""
+                unlockedActivities(end + 1) = newUnlock;
+            end
             currentTime = currentTime + 15;
         end
     end
 
-    % Increment the day & time
+    [hallwayEvents, stats, showAllStats, currentTime, unlockedActivities] = ...
+        runAfterSchoolTurn(game, hallwayEvents, currentDay, currentTime, ...
+        subjects, stats, statsPanel, storyPanel, choicePanels, ...
+        showAllStats, unlockedActivities);
+    [stats, showAllStats, currentTime] = runHomeTurn( ...
+        game, currentDay, currentTime, subjects, stats, statsPanel, ...
+        storyPanel, choicePanels, showAllStats);
+
     currentDay = currentDay + 1;
     currentTime = 8 * 60;
 end
