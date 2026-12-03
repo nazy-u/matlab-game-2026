@@ -129,7 +129,7 @@ elseif activity == "Club Hangout"
 end
 end
 
-% Finds which subject currently has the smallest grade.
+% Finds which subject currently has the smallest grade
 function subject = lowestSubject(stats, subjects)
 values = zeros(1, length(subjects));
 for i = 1:length(subjects)
