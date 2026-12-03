@@ -14,6 +14,8 @@ starts its cooldown.
 Some outcomes use player ranks to modify a 50% success chance. Each relevant
 stat adds its rank bonus, and bonuses are averaged when more than one stat
 applies. See `Guide to Stats.md` for rank ranges and bonus values.
+When an event has a success roll, its relevant ranks and current odds appear
+beneath the event description.
 
 Each event displays its own story and numbered choices in the panel under the
 scene. Press the number beside the choice you want. Event story and choice

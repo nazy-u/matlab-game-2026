@@ -25,7 +25,8 @@ while true
         error('Event "%s" must have at least one choice.', event.Name);
     end
 
-    set(storyPanel, 'String', event.Name + newline + event.Story);
+    oddsText = eventOddsText(event.Name, choiceNumbers, stats);
+    set(storyPanel, 'String', event.Name + newline + event.Story + oddsText);
     for i = 1:3
         if i <= length(choices)
             set(choicePanels(i), 'String', i + ". " + choices(i), 'Visible', 'on');
@@ -65,6 +66,56 @@ set(storyPanel, 'String', "You Chose: " + choices(choiceIndex) + ...
 xlabel("");
 pause(1.5);
 set(statsPanel, 'String', statsSummary(stats, day));
+end
+
+function text = eventOddsText(eventName, choiceNumbers, stats)
+successChoice = 0;
+statNames = strings(1, 0);
+
+if strcmp(eventName, "The Pop Quiz")
+    successChoice = 1;
+    statNames = ["Grade", "Intelligence"];
+elseif strcmp(eventName, "The Group Project")
+    successChoice = 1;
+    statNames = ["Charisma", "Popularity", "Intelligence"];
+elseif strcmp(eventName, "The Surprise Presentation")
+    successChoice = 1;
+    statNames = ["Charisma", "Intelligence", "Grade"];
+elseif strcmp(eventName, "The Lost Item")
+    successChoice = 2;
+    statNames = "Charisma";
+elseif strcmp(eventName, "The Lucky Vending Machine")
+    successChoice = 1;
+    statNames = ["Charisma", "Popularity"];
+end
+
+if ~any(choiceNumbers == successChoice)
+    text = "";
+    return
+end
+
+[chance, ranks] = eventSuccessChance(stats, statNames);
+rankDetails = strings(1, length(statNames));
+for i = 1:length(statNames)
+    rankDetails(i) = statNames(i) + ": " + ranks(i);
+end
+
+chancePercent = chance * 100;
+percentage = string(sprintf('%.1f', chancePercent));
+if chancePercent >= 70
+    description = "You have a much better chance.";
+elseif chancePercent >= 60
+    description = "You have a better chance.";
+elseif chancePercent >= 50
+    description = "You have a fair chance.";
+elseif chancePercent >= 40
+    description = "You have a worse chance.";
+else
+    description = "You have a much worse chance.";
+end
+
+text = newline + strjoin(rankDetails, " | ") + ...
+    newline + "Success odds: " + percentage + "%. " + description;
 end
 
 function text = describeChanges(previousStats, stats)
