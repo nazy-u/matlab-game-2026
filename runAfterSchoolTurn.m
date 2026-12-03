@@ -127,6 +127,7 @@ elseif activity == "Club Hangout"
 
 
 end
+end
 
 % Finds which subject currently has the smallest grade.
 function subject = lowestSubject(stats, subjects)
