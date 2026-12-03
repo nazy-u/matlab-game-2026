@@ -6,7 +6,7 @@ if showAllStats
     lines = {};
 else
     title = 'DAILY STATS';
-    groupNames = {'Health & Needs'};
+    groupNames = {'Health & Needs:'};
     groups = {{'Health', 'Hunger', 'Fatigue', 'Stress'}};
     lines = {title; sprintf('Day %d: %s', currentDay, formatGameTime(currentTime)); ''};
 end
