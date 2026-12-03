@@ -131,10 +131,16 @@ set(statsPanel, 'String', ...
 
 classEvents = createClassEvents();
 hallwayEvents = createSchoolEvents();
+subjects = ["Math", "English", "History", "Science"];
+firstHallwayVisit = true;
 
 while currentDay <= totalDays
 
-    subjects = ["Math", "English", "History", "Science"];
+    [hallwayEvents, stats, showAllStats] = runHallwayTurn( ...
+        game, hallwayEvents, currentDay, currentTime, subjects(1), stats, ...
+        statsPanel, storyPanel, choicePanels, showAllStats, firstHallwayVisit);
+    currentTime = currentTime + 15;
+    firstHallwayVisit = false;
 
     for i = 1:length(subjects)
 
@@ -146,12 +152,13 @@ while currentDay <= totalDays
 
         currentTime = currentTime + 45;
 
-        [hallwayEvents, stats, showAllStats] = runEventTurn( ...
-            game, hallway(), hallwayEvents, currentDay, currentTime, ...
-            subject, "Hallway", stats, statsPanel, storyPanel, ...
-            choicePanels, showAllStats);
-
-        currentTime = currentTime + 15;
+        if i < length(subjects)
+            [hallwayEvents, stats, showAllStats] = runHallwayTurn( ...
+                game, hallwayEvents, currentDay, currentTime, ...
+                subjects(i + 1), stats, statsPanel, storyPanel, ...
+                choicePanels, showAllStats, false);
+            currentTime = currentTime + 15;
+        end
     end
 
     % Increment the day & time

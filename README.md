@@ -13,10 +13,11 @@ main
 
 The game starts at the BLINK! title screen. Press `1` to start or `2` to exit.
 You begin at home at 6:00 AM and read a short tutorial before going to school
-at 8:00 AM. Each of five school days runs Math, English, History, then Science,
-with a hallway activity after each class. Classes take 45 minutes and hallway
-activities take 15 minutes, ending each school day at noon. Press `9` to
-switch the stats panel between daily stats and the Subjects/Skills view.
+at 8:00 AM. Each day starts in the hallway, then runs Math, English, History,
+and Science. At school arrival and between classes, choose to linger for a
+random event or go straight to the next class; either choice takes 15 minutes.
+Classes take 45 minutes, so each school day ends at noon. Press `9` to switch
+the stats panel between daily stats and the Subjects/Skills view.
 
 ## File structure
 
@@ -31,6 +32,8 @@ switch the stats panel between daily stats and the Subjects/Skills view.
 - `runEventTurn.m` - displays a location, story, and numbered choices, handles
   the selected event option, shows its outcome and stat changes across two
   Continue prompts, and updates stats.
+- `runHallwayTurn.m` - lets the player linger for a hallway event or skip
+  straight to the next class.
 - For `Nothing Happens` in either location, choosing `Wait` rerolls the event
   up to three times. After that, `Wait` is hidden and the other choices remain.
 - To customize an event, edit its story and `Choice1`, `Choice2`, or `Choice3`
