@@ -19,7 +19,7 @@ hold on
 % Text overlayed on top the start-screen
 menuText = [
     text(384, 110, 'BLINK!','Color', 'cyan', 'FontSize', 36, 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
-    text(384, 160, 'Gone Before You Know It.','Color', 'white', 'FontSize', 14, 'HorizontalAlignment', 'center');
+    text(384, 160, 'Make every day count.','Color', 'white', 'FontSize', 14, 'HorizontalAlignment', 'center');
     text(384, 365, '[1] START GAME', 'Color', 'cyan', 'FontSize', 18, 'HorizontalAlignment', 'center');
     text(384, 435, '[2] EXIT GAME', 'Color', 'white', 'FontSize', 16, 'HorizontalAlignment', 'center')
 
