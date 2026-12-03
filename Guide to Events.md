@@ -1,0 +1,125 @@
+# Guide to Events
+
+Events are split into two separate lists and locations:
+
+- **Classroom events** happen during the in-class scene.
+- **Hallway events** happen during the hallway scene between classes.
+
+Each day runs one classroom event, followed by one hallway event. Common
+events have a 75% selection chance and rare events have a 25% selection chance
+when both rarities are available. An event's frequency controls when it may
+appear again. Completion limits count completed events; a skipped event still
+starts its cooldown.
+
+In the current simple controls, press `1` to do the event and `2` to skip it.
+Some descriptions below include the fuller choice design for students to
+implement later; where the game uses a simplified result, that is noted.
+
+## Classroom events
+
+These take place in the classroom and affect school or daily stats.
+
+### Nothing Happens (Common, Anytime)
+
+- Focus on class: +3 Grade.
+- Daydream: -3 Fatigue, -3 Stress.
+
+### The Pop Quiz (Common, Daily)
+
+The player takes a quiz. The prototype picks a 50/50 outcome:
+
+- Success: +10 Grade, +5 Fatigue.
+- Not quite: +5 Grade, +5 Fatigue.
+
+### Nodding Off (Common, Anytime)
+
+- Stay awake: +3 Grade, +5 Fatigue.
+- Take a nap: -10 Fatigue, -5 Stress.
+
+### The Group Project (Common, Daily)
+
+- Confront the partner (50/50): success gives +5 Grade, -5 Stress, +5 Fatigue;
+  failure gives +5 Grade, +10 Stress, +10 Fatigue.
+- Do the work yourself: +5 Grade, +5 Stress, +5 Fatigue.
+
+The prototype maps `1` to confronting the partner and `2` to doing the work
+yourself.
+
+### The Surprise Presentation (Rare, Daily)
+
+The prototype picks a 50/50 outcome:
+
+- Success: +5 Grade, +3 Stress.
+- Unsuccessful presentation: +3 Grade, +5 Stress.
+
+### The Struggling Classmate (Rare, Once)
+
+- Help them: +5 Fatigue and unlock the planned Study Group activity.
+- Skip: no stat change.
+
+The prototype records this event but does not yet include the Study Group
+activity.
+
+## Hallway events
+
+These take place outside the classroom, between classes.
+
+### Nothing Happens (Common, Anytime)
+
+- Focus on class: +3 Grade.
+- Daydream: -3 Fatigue, -3 Stress.
+
+The hallway version has no stat change.
+
+### The Lost Item (Common, Daily)
+
+The fuller design is to return or keep a lost watch. The prototype uses a
+simple 50/50 result when the player chooses `1`:
+
+- Success: +$15, +3 Stress.
+- Caught: +5 Stress.
+
+### The Lost Assignment (Common, Daily)
+
+- Keep and use it: +5 Grade, +5 Stress.
+- Skip: no stat change.
+
+### The Jammed Locker (Common, Daily)
+
+- Help open the locker: +3 Fatigue; on a 50/50 success, -5 Stress.
+- Skip: no stat change.
+
+### The Lucky Vending Machine (Common, Daily)
+
+- Try to get the snack (50/50): success gives +5 Hunger, -5 Fatigue; getting
+  caught gives +5 Stress.
+- Skip: no stat change.
+
+### The Dropped Stack (Common, Daily)
+
+- Read the gossip note: +5 Grade, +3 Stress.
+- Return the items: -5 Stress.
+
+The prototype maps `1` to reading the note and `2` to returning the items.
+
+### The Wandering Kitten (Rare, Once)
+
+- Investigate: -5 Stress, -5 Fatigue, -5 Hunger; unlock the planned Kitten
+  activity.
+- Skip: no stat change.
+
+The prototype records the event but does not yet include the follow-up activity.
+
+### The Desperate Club Leader (Rare, Once)
+
+- Join the club to unlock the planned Club Hangout activity.
+- Skip: no stat change.
+
+The prototype records the event but does not yet include the follow-up activity.
+
+## Future activities
+
+These activities are design ideas and are not currently in the game:
+
+- **Study Group:** +5 Grade, +5 Fatigue.
+- **Club Hangout:** -5 Stress, -5 Fatigue.

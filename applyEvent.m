@@ -1,47 +1,112 @@
-% Applies a simple completed or skipped event outcome.
-function stats = applyEvent(name, completed, stats)
+function stats = applyEvent(name, actionTaken, stats, place)
 if strcmp(name, "Nothing Happens")
-    if completed
-        stats.Grade = clamp(stats.Grade + 3);
-        stats.Fatigue = clamp(stats.Fatigue + 2);
+    if strcmp(place, "Classroom")
+        if actionTaken
+            stats.Grade = min(100, stats.Grade + 3);
+        else
+            stats.Fatigue = max(0, stats.Fatigue - 3);
+            stats.Stress = max(0, stats.Stress - 3);
+        end
+    end
+
+elseif strcmp(name, "The Pop Quiz")
+    if actionTaken
+        stats.Fatigue = min(100, stats.Fatigue + 5);
+        if rand < 0.5
+            stats.Grade = min(100, stats.Grade + 10);
+        else
+            stats.Grade = min(100, stats.Grade + 5);
+        end
+    end
+
+elseif strcmp(name, "Nodding Off")
+    if actionTaken
+        stats.Fatigue = min(100, stats.Fatigue + 5);
+        stats.Grade = min(100, stats.Grade + 3);
     else
-        stats.Fatigue = clamp(stats.Fatigue - 3);
-        stats.Stress = clamp(stats.Stress - 3);
+        stats.Fatigue = max(0, stats.Fatigue - 10);
+        stats.Stress = max(0, stats.Stress - 5);
+    end
+
+elseif strcmp(name, "The Group Project")
+    if actionTaken
+        stats.Grade = min(100, stats.Grade + 5);
+        if rand < 0.5
+            stats.Stress = max(0, stats.Stress - 5);
+            stats.Fatigue = min(100, stats.Fatigue + 5);
+        else
+            stats.Stress = min(100, stats.Stress + 10);
+            stats.Fatigue = min(100, stats.Fatigue + 10);
+        end
+    else
+        stats.Grade = min(100, stats.Grade + 5);
+        stats.Stress = min(100, stats.Stress + 5);
+        stats.Fatigue = min(100, stats.Fatigue + 5);
+    end
+
+elseif strcmp(name, "The Surprise Presentation")
+    if actionTaken
+        if rand < 0.5
+            stats.Grade = min(100, stats.Grade + 5);
+            stats.Stress = min(100, stats.Stress + 3);
+        else
+            stats.Grade = min(100, stats.Grade + 3);
+            stats.Stress = min(100, stats.Stress + 5);
+        end
+    end
+
+elseif strcmp(name, "The Struggling Classmate")
+    if actionTaken
+        stats.Fatigue = min(100, stats.Fatigue + 5);
     end
 
 elseif strcmp(name, "The Lost Item")
-    if completed
-        stats.Popularity = clamp(stats.Popularity + 3);
-        stats.Stress = clamp(stats.Stress + 2);
-    else
-        stats.Health = clamp(stats.Health - 2);
+    if actionTaken
+        if rand < 0.5
+            stats.Money = stats.Money + 15;
+            stats.Stress = min(100, stats.Stress + 3);
+        else
+            stats.Stress = min(100, stats.Stress + 5);
+        end
     end
 
-elseif strcmp(name, "The Lucky Vending Machine")
-    if completed
-        stats.Hunger = clamp(stats.Hunger + 10);
-        stats.Stress = clamp(stats.Stress - 2);
-    else
-        stats.Fatigue = clamp(stats.Fatigue + 3);
+elseif strcmp(name, "The Lost Assignment")
+    if actionTaken
+        stats.Grade = min(100, stats.Grade + 5);
+        stats.Stress = min(100, stats.Stress + 5);
     end
 
 elseif strcmp(name, "The Jammed Locker")
-    if completed
-        stats.Popularity = clamp(stats.Popularity + 3);
-        stats.Stress = clamp(stats.Stress - 3);
+    if actionTaken
+        stats.Fatigue = min(100, stats.Fatigue + 3);
+        if rand < 0.5
+            stats.Stress = max(0, stats.Stress - 5);
+        end
+    end
+
+elseif strcmp(name, "The Lucky Vending Machine")
+    if actionTaken
+        if rand < 0.5
+            stats.Hunger = min(100, stats.Hunger + 5);
+            stats.Fatigue = max(0, stats.Fatigue - 5);
+        else
+            stats.Stress = min(100, stats.Stress + 5);
+        end
+    end
+
+elseif strcmp(name, "The Dropped Stack")
+    if actionTaken
+        stats.Grade = min(100, stats.Grade + 5);
+        stats.Stress = min(100, stats.Stress + 3);
     else
-        stats.Fatigue = clamp(stats.Fatigue + 3);
+        stats.Stress = max(0, stats.Stress - 5);
     end
 
 elseif strcmp(name, "The Wandering Kitten")
-    if completed
-        stats.Stress = clamp(stats.Stress - 5);
-        stats.Fatigue = clamp(stats.Fatigue - 5);
-        stats.Hunger = clamp(stats.Hunger - 5);
+    if actionTaken
+        stats.Stress = max(0, stats.Stress - 5);
+        stats.Fatigue = max(0, stats.Fatigue - 5);
+        stats.Hunger = max(0, stats.Hunger - 5);
     end
 end
-end
-
-function value = clamp(value)
-value = min(100, max(0, value));
 end
