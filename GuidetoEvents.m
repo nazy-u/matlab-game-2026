@@ -88,7 +88,7 @@
 % 
 % The Wandering Kitten(0/1, W, R, T) - The player hears a faint meow from the 
 % courtyard, and can choose to investigate further. Doing so will
-% uncover the Kitten NPC, which the player can visit between classes 
+% uncover the Kitten NPC, which the player can visit after classes 
 % to reduce stress & fatigue by -5 at the cost of -5 hunger.
 % 
 % The Desperate Club Leader(0/1, W, R, T) - A desperate club leader corners the
