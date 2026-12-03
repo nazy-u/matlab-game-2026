@@ -61,6 +61,6 @@ end
 if isempty(changes)
     text = "No stats changed.";
 else
-    text = "Stat changes:" + newline + strjoin(changes, newline);
+    text = "Stat changes: " + strjoin(changes, " | ");
 end
 end
