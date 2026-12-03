@@ -129,7 +129,8 @@ elseif activity == "Club Hangout"
 end
 end
 
-% Finds which subject currently has the smallest grade
+% Finds which subject currently has the smallest grade, and increase
+% that one only
 function subject = lowestSubject(stats, subjects)
 values = zeros(1, length(subjects));
 for i = 1:length(subjects)
@@ -139,7 +140,7 @@ end
 subject = subjects(index);
 end
 
-% Displays the single Continue option used after an activity.
+% Displays the Continue option after an activity
 function showContinueChoice(choicePanels)
 set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
 set(choicePanels(2:3), 'Visible', 'off');
@@ -150,10 +151,12 @@ function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true
     key = getKeyboardInput(game);
+
     if key == '9'
         showAllStats = ~showAllStats;
         set(statsPanel, 'String', ...
             statsSummary(stats, day, currentTime, showAllStats));
+        
     elseif key == '1'
         break
     end

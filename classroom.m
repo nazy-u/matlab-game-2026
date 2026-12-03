@@ -1,3 +1,5 @@
+% Scene for classroom
+
 function scene = classroom()
 
 scene = ones(12, 16);
