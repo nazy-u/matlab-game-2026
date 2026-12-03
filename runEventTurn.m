@@ -5,7 +5,9 @@ event = triggerRandomEvent(events, day);
 waitRerolls = 0;
 classIntro = "";
 if place == "Classroom"
-    classIntro = "You entered " + subject + " class." + newline + newline;
+    classIntro = "You entered " + subject + " class." + newline + ...
+        "Your grade in this class is " + string(stats.(subject)) + ...
+        "." + newline + newline;
 end
 
 while true
