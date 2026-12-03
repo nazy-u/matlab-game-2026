@@ -8,7 +8,7 @@ Events are split into two separate lists and locations:
 Each day starts in the hallway, then runs Math, English, History, and Science.
 Day 1 starts at home at 6:00 AM; going to school advances the clock to 8:00 AM.
 At school arrival and between classes, choose to linger for a random hallway
-event or go straight to the next class. Either choice takes 15 minutes, and
+event or go straight to the next class. Hallway choices take 15 minutes and
 class activities take 45 minutes, so each school day ends at 12:00 PM. Common
 events have a 75% selection chance and rare events have a 25% selection chance
 when both rarities are available. An event's frequency controls when it may
