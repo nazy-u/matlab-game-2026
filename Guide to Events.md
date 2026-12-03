@@ -5,11 +5,13 @@ Events are split into two separate lists and locations:
 - **Classroom events** happen during the in-class scene.
 - **Hallway events** happen during the hallway scene between classes.
 
-Each day runs one classroom event, followed by one hallway event. Common
-events have a 75% selection chance and rare events have a 25% selection chance
-when both rarities are available. An event's frequency controls when it may
-appear again. Completion limits count completed events; a skipped event still
-starts its cooldown.
+Each day runs Math, English, History, then Science, with one hallway activity
+after each class. The clock starts at 8:00 AM; each class takes 45 minutes and
+each hallway activity takes 15 minutes. Common events have a 75% selection
+chance and rare events have a 25% selection chance when both rarities are
+available. An event's frequency controls when it may appear again.
+Completion limits count completed events; a skipped event still starts its
+cooldown.
 
 Some outcomes use player ranks to modify a 50% success chance. Each relevant
 stat adds its rank bonus, and bonuses are averaged when more than one stat
@@ -23,6 +25,8 @@ labels live in `createClassEvents.m` and `createSchoolEvents.m`; matching
 stat effects and outcome dialogue are in `applyEvent.m`. After choosing, press
 **Continue** to read the outcome; if stats changed, press it again after
 reviewing the changes. Choices with no stat changes finish after one press.
+Press **S** during an event or Continue screen to switch the stats panel
+between daily stats and school/cumulative stats.
 
 ## Classroom events
 
@@ -30,40 +34,43 @@ These take place in the classroom and affect school or daily stats.
 
 ### Nothing Happens (Common, Anytime)
 
-- Focus on class: +3 Grade.
-- Daydream: -3 Fatigue, -3 Stress.
 - Wait: reroll the event, up to three times.
+- Take a breather: -3 Fatigue, -3 Stress.
 
-### The Pop Quiz (Common, Daily)
+### The Pop Quiz (Common, Anytime)
 
-- Focus on the quiz: +5 Fatigue and either +10 Grade on success or +5 Grade on
-  failure. Success chance uses the average of Grade and Intelligence ranks.
-- Take a laidback approach: +5 Grade without extra Fatigue.
+- Focus on the quiz: +5 Fatigue and either +10 to the current subject grade on
+  success or +5 on failure. Success chance uses the average of that subject's
+  grade and Intelligence ranks.
+- Take a laidback approach: +5 to the current subject grade without extra
+  Fatigue.
 
-For example, Grade B (+25) and Intelligence C (+0) average to a +12.5 point
-bonus, making the focused quiz success chance 62.5%.
+The quiz can appear in consecutive classes, up to three times total.
 
 ### Nodding Off (Common, Anytime)
 
-- Stay awake: +3 Grade, +5 Fatigue.
+- Stay awake: +3 to the current subject grade, +5 Fatigue.
 - Take a nap: -10 Fatigue, -5 Stress.
 
 ### The Group Project (Common, Daily)
 
-- Confront the partner: success gives +5 Grade, -5 Stress, +5 Fatigue; failure
-  gives +5 Grade, +10 Stress, +10 Fatigue. Success chance uses the average of
+- Confront the partner: success gives +5 to the current subject grade, -5
+  Stress, +5 Fatigue; failure gives +5 to the subject grade, +10 Stress, +10
+  Fatigue. Success chance uses the average of
   Charisma, Popularity, and Intelligence ranks.
-- Do the work yourself: +5 Grade, +5 Stress, +5 Fatigue.
+- Do the work yourself: +5 to the current subject grade, +5 Stress, +5 Fatigue.
 
 The prototype maps `1` to confronting the partner and `2` to doing the work
 yourself.
 
-### The Surprise Presentation (Rare, Daily)
+### The Surprise Presentation (Rare, Anytime)
 
-Success chance uses the average of Charisma, Intelligence, and Grade ranks:
+Success chance uses the average of Charisma, Intelligence, and the current
+subject's grade rank. It can appear in consecutive classes, up to two times
+total:
 
-- Success: +5 Grade, +3 Stress.
-- Unsuccessful presentation: +3 Grade, +5 Stress.
+- Success: +5 to the subject grade, +3 Stress.
+- Unsuccessful presentation: +3 to the subject grade, +5 Stress.
 
 ### The Struggling Classmate (Rare, Once)
 
@@ -79,12 +86,10 @@ These take place outside the classroom, between classes.
 
 ### Nothing Happens (Common, Anytime)
 
-- Focus on class: +3 Grade.
-- Daydream: -3 Fatigue, -3 Stress.
+- Wait: reroll the event, up to three times.
+- Take a breather: -3 Fatigue, -3 Stress.
 
-In the hallway, choose **Wait** to reroll the event, up to three times, or
-**Take a breather** to reduce Fatigue and Stress by 3. After three rerolls,
-the **Wait** choice is hidden.
+After three rerolls, the **Wait** choice is hidden.
 
 ### The Lost Item (Common, Daily)
 
@@ -97,7 +102,7 @@ Choose whether to return the wallet, keep it, or walk away:
 
 ### The Lost Assignment (Common, Daily)
 
-- Keep and use it: +5 Grade, +5 Stress.
+- Keep and use it: +5 to the current subject grade, +5 Stress.
 - Return it: +3 Popularity.
 
 ### The Jammed Locker (Common, Daily)
@@ -113,7 +118,7 @@ Choose whether to return the wallet, keep it, or walk away:
 
 ### The Dropped Stack (Common, Daily)
 
-- Read the gossip note: +5 Grade, +3 Stress.
+- Read the gossip note: +5 to the current subject grade, +3 Stress.
 - Return the items: -5 Stress.
 
 The prototype maps `1` to reading the note and `2` to returning the items.
@@ -137,5 +142,5 @@ The prototype records the event but does not yet include the follow-up activity.
 
 These activities are design ideas and are not currently in the game:
 
-- **Study Group:** +5 Grade, +5 Fatigue.
+- **Study Group:** +5 to the current subject grade, +5 Fatigue.
 - **Club Hangout:** -5 Stress, -5 Fatigue.

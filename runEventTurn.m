@@ -1,11 +1,15 @@
-function [events, stats] = runEventTurn( ...
-    game, scene, events, day, place, stats, statsPanel, storyPanel, choicePanels)
+function [events, stats, showAllStats] = runEventTurn( ...
+    game, scene, events, day, currentTime, subject, place, stats, ...
+    statsPanel, storyPanel, choicePanels, showAllStats)
 event = triggerRandomEvent(events, day);
 waitRerolls = 0;
 
 while true
     drawScene(game, scene);
-    title(place + " - Day " + day);
+    set(statsPanel, 'String', ...
+        statsSummary(stats, day, currentTime, showAllStats));
+    title(place + " - " + subject + " - Day " + day + ...
+        " - " + string(formatGameTime(currentTime)));
     set(gca, 'XTick', [], 'YTick', []);
 
     choices = [event.Choice1, event.Choice2, event.Choice3];
@@ -25,7 +29,7 @@ while true
         error('Event "%s" must have at least one choice.', event.Name);
     end
 
-    oddsText = eventOddsText(event.Name, choiceNumbers, stats);
+    oddsText = eventOddsText(event.Name, choiceNumbers, stats, subject);
     set(storyPanel, 'String', event.Name + newline + event.Story + oddsText);
     for i = 1:3
         if i <= length(choices)
@@ -38,6 +42,12 @@ while true
     choiceIndex = 0;
     while ~any(choiceIndex == 1:length(choices))
         key = getKeyboardInput(game);
+        if strcmpi(key, 's')
+            showAllStats = ~showAllStats;
+            set(statsPanel, 'String', ...
+                statsSummary(stats, day, currentTime, showAllStats));
+            continue
+        end
         choiceIndex = str2double(key);
     end
 
@@ -56,24 +66,29 @@ completed = selectedChoice == 1 || ...
     "The Dropped Stack", "Nodding Off", "The Pop Quiz"])));
 previousStats = stats;
 selectedLabel = choices(choiceIndex);
-[stats, outcome] = applyEvent(event.Name, selectedChoice, stats, place);
+[stats, outcome] = applyEvent( ...
+    event.Name, selectedChoice, stats, place, subject);
 events = completeEvent(events, event, day, completed);
 
 drawScene(game, scene);
 set(storyPanel, 'String', "You Chose: " + selectedLabel + ...
     newline + newline + outcome);
 showContinueChoice(choicePanels);
-waitForContinue(game);
+showAllStats = waitForContinue( ...
+    game, statsPanel, stats, day, currentTime, showAllStats);
 
 if ~isequal(previousStats, stats)
-    set(statsPanel, 'String', statsSummary(stats, day, previousStats));
+    set(statsPanel, 'String', statsSummary( ...
+        stats, day, currentTime, showAllStats, previousStats));
     changeText = describeChanges(previousStats, stats);
     set(storyPanel, 'String', "You Chose: " + selectedLabel + ...
         newline + newline + "Stats Change: " + changeText);
-    waitForContinue(game);
+    showAllStats = waitForContinue( ...
+        game, statsPanel, stats, day, currentTime, showAllStats);
 end
 
-set(statsPanel, 'String', statsSummary(stats, day));
+set(statsPanel, 'String', ...
+    statsSummary(stats, day, currentTime, showAllStats));
 end
 
 function showContinueChoice(choicePanels)
@@ -82,28 +97,33 @@ set(choicePanels(2:3), 'String', '', 'Visible', 'off');
 xlabel("");
 end
 
-function waitForContinue(game)
+function showAllStats = waitForContinue( ...
+    game, statsPanel, stats, day, currentTime, showAllStats)
 while true
     key = getKeyboardInput(game);
-    if strcmp(key, '1')
+    if strcmpi(key, 's')
+        showAllStats = ~showAllStats;
+        set(statsPanel, 'String', ...
+            statsSummary(stats, day, currentTime, showAllStats));
+    elseif strcmp(key, '1')
         break
     end
 end
 end
 
-function text = eventOddsText(eventName, choiceNumbers, stats)
+function text = eventOddsText(eventName, choiceNumbers, stats, subject)
 successChoice = 0;
 statNames = strings(1, 0);
 
 if strcmp(eventName, "The Pop Quiz")
     successChoice = 1;
-    statNames = ["Grade", "Intelligence"];
+    statNames = [subject, "Intelligence"];
 elseif strcmp(eventName, "The Group Project")
     successChoice = 1;
     statNames = ["Charisma", "Popularity", "Intelligence"];
 elseif strcmp(eventName, "The Surprise Presentation")
     successChoice = 1;
-    statNames = ["Charisma", "Intelligence", "Grade"];
+    statNames = ["Charisma", "Intelligence", subject];
 elseif strcmp(eventName, "The Lost Item")
     successChoice = 2;
     statNames = "Charisma";

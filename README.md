@@ -12,15 +12,18 @@ main
 ```
 
 The game starts at the BLINK! title screen. Press `1` to start or `2` to exit.
-Each of five days then shows one classroom event and one hallway event. The
-scene appears above the event text and up to three numbered choices. Press the
-number shown beside your choice.
+Each of five days runs Math, English, History, then Science, with a hallway
+activity after each class. The day starts at 8:00 AM; classes take 45 minutes
+and hallway activities take 15 minutes. Press `S` to switch the stats panel
+between daily stats and school/cumulative stats.
 
 ## File structure
 
-- `main.m` - shows the title screen, creates the stats, and runs the day loop.
+- `main.m` - shows the title screen, creates the stats, and runs the five-day
+  subject schedule.
 - `BlinkEnd.m` - shows the ending after the tracked five-day school week.
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
+- `formatGameTime.m` - turns the current minutes into a readable clock time.
 - `createClassEvents.m` and `createSchoolEvents.m` - define separate event
   lists, including editable story text and three choice labels per event.
 - `runEventTurn.m` - displays a location, story, and numbered choices, handles

@@ -11,33 +11,34 @@ These values are kept between events and stay between 0 and 100:
 | Fatigue | 20 | How tired the player is |
 | Stress | 30 | How stressed the player is |
 
-Money is tracked separately and is not capped.
+Money is shown with cumulative stats and is not capped.
 
-## School stat
+## School stats
 
-The current prototype has one Grade value, used for all classes. Event odds
-use these grade ranks:
+Each subject has its own grade from 0 to 100. Event odds use these grade ranks:
 
-| Grade points | Letter grade |
+| Subject grade | Letter grade |
 |---:|:---:|
 | 81-100 | A |
 | 61-80 | B |
 | 41-60 | C |
 | 0-40 | D/F |
 
-The letter-grade conversion is a design reference; the game currently displays
-the numeric Grade value.
+The game tracks Math, English, History, and Science grades separately.
 
 ## Cumulative stats
 
-These represent skills that could affect future event outcomes:
+These are cumulative skills that affect selected event outcomes:
 
 - Intelligence
 - Popularity
 - Charisma
 
-The prototype starts each at 50. These stats now affect success odds for
-selected events.
+The game starts each at 50.
+
+Press **S** during an event to switch the side panel between daily stats and
+school/cumulative stats. The latter shows all four subject grades, skills, and
+Money.
 
 For Intelligence, Popularity, and Charisma, event odds use these ranks:
 

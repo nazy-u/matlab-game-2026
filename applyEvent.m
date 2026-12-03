@@ -1,10 +1,11 @@
-function [stats, outcome] = applyEvent(name, choice, stats, place)
+function [stats, outcome] = applyEvent(name, choice, stats, place, subject)
 outcome = "";
+subject = char(subject);
 
 if strcmp(name, "Nothing Happens")
     if strcmp(place, "Classroom")
         if choice == 1
-            stats.Grade = min(100, stats.Grade + 3);
+            stats.(subject) = min(100, stats.(subject) + 3);
             outcome = "You follow the lesson and catch an important detail.";
         elseif choice == 2
             stats.Fatigue = max(0, stats.Fatigue - 3);
@@ -20,22 +21,22 @@ if strcmp(name, "Nothing Happens")
 elseif strcmp(name, "The Pop Quiz")
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
-        if rand < eventSuccessChance(stats, ["Grade", "Intelligence"])
-            stats.Grade = min(100, stats.Grade + 10);
+        if rand < eventSuccessChance(stats, [string(subject), "Intelligence"])
+            stats.(subject) = min(100, stats.(subject) + 10);
             outcome = "You stay focused through the last question and finish strong.";
         else
-            stats.Grade = min(100, stats.Grade + 5);
+            stats.(subject) = min(100, stats.(subject) + 5);
             outcome = "A tricky question slows you down, but you still earn some credit.";
         end
     elseif choice == 2
-        stats.Grade = min(100, stats.Grade + 5);
+        stats.(subject) = min(100, stats.(subject) + 5);
         outcome = "You take the quiz at an easy pace and pick up a few points.";
     end
 
 elseif strcmp(name, "Nodding Off")
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
-        stats.Grade = min(100, stats.Grade + 3);
+        stats.(subject) = min(100, stats.(subject) + 3);
         outcome = "You fight to keep your eyes open and catch a little more of the lesson.";
     else
         stats.Fatigue = max(0, stats.Fatigue - 10);
@@ -45,7 +46,7 @@ elseif strcmp(name, "Nodding Off")
 
 elseif strcmp(name, "The Group Project")
     if choice == 1
-        stats.Grade = min(100, stats.Grade + 5);
+        stats.(subject) = min(100, stats.(subject) + 5);
         if rand < eventSuccessChance(stats, ...
                 ["Charisma", "Popularity", "Intelligence"])
             stats.Stress = max(0, stats.Stress - 5);
@@ -57,7 +58,7 @@ elseif strcmp(name, "The Group Project")
             outcome = "The conversation turns tense, so you end up doing extra work.";
         end
     elseif choice == 2
-        stats.Grade = min(100, stats.Grade + 5);
+        stats.(subject) = min(100, stats.(subject) + 5);
         stats.Stress = min(100, stats.Stress + 5);
         stats.Fatigue = min(100, stats.Fatigue + 5);
         outcome = "You take over the project and get the work done yourself.";
@@ -68,12 +69,12 @@ elseif strcmp(name, "The Group Project")
 elseif strcmp(name, "The Surprise Presentation")
     if choice == 1
         if rand < eventSuccessChance(stats, ...
-                ["Charisma", "Intelligence", "Grade"])
-            stats.Grade = min(100, stats.Grade + 5);
+                ["Charisma", "Intelligence", string(subject)])
+            stats.(subject) = min(100, stats.(subject) + 5);
             stats.Stress = min(100, stats.Stress + 3);
             outcome = "You find your rhythm and deliver a clear presentation.";
         else
-            stats.Grade = min(100, stats.Grade + 3);
+            stats.(subject) = min(100, stats.(subject) + 3);
             stats.Stress = min(100, stats.Stress + 5);
             outcome = "You lose your place once or twice, but make it to the end.";
         end
@@ -108,7 +109,7 @@ elseif strcmp(name, "The Lost Item")
 
 elseif strcmp(name, "The Lost Assignment")
     if choice == 1
-        stats.Grade = min(100, stats.Grade + 5);
+        stats.(subject) = min(100, stats.(subject) + 5);
         stats.Stress = min(100, stats.Stress + 5);
         outcome = "You use the assignment to review, though you worry about keeping it.";
     elseif choice == 2
@@ -145,7 +146,7 @@ elseif strcmp(name, "The Lucky Vending Machine")
 
 elseif strcmp(name, "The Dropped Stack")
     if choice == 1
-        stats.Grade = min(100, stats.Grade + 5);
+        stats.(subject) = min(100, stats.(subject) + 5);
         stats.Stress = min(100, stats.Stress + 3);
         outcome = "You glance at the note and learn a bit of useful class gossip.";
     elseif choice == 2
