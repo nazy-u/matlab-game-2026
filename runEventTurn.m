@@ -37,12 +37,30 @@ events = completeEvent(events, event, day, completed);
 set(statsPanel, 'String', statsSummary(stats, previousStats));
 
 drawScene(game, scene);
-if completed
-    set(storyPanel, 'String', event.Name + " - completed");
-else
-    set(storyPanel, 'String', event.Name + " - skipped");
-end
+changeText = describeChanges(previousStats, stats);
+set(storyPanel, 'String', event.Name + newline + newline + event.Story + ...
+    newline + newline + "You chose: " + choices(choiceIndex) + ...
+    newline + newline + changeText);
 xlabel("");
 pause(1.5);
 set(statsPanel, 'String', statsSummary(stats));
+end
+
+function text = describeChanges(previousStats, stats)
+fields = fieldnames(stats);
+changes = {};
+
+for i = 1:length(fields)
+    name = fields{i};
+    change = stats.(name) - previousStats.(name);
+    if change ~= 0
+        changes{end + 1} = sprintf('%s: %+g', name, change);
+    end
+end
+
+if isempty(changes)
+    text = "No stats changed.";
+else
+    text = "Stat changes:" + newline + strjoin(changes, newline);
+end
 end
