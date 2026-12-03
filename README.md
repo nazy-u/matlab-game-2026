@@ -17,8 +17,7 @@ Each of five days then shows one classroom event and one hallway event. Press
 
 ## File structure
 
-- `main.m` - creates the game and stats, then runs the day loop.
-- `BlinkStart.m` - shows the title screen and waits for the start choice.
+- `main.m` - shows the title screen, creates the stats, and runs the day loop.
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
 - `createClassEvents.m` and `createSchoolEvents.m` - define separate event lists.
 - `runEventTurn.m` - displays a location, handles one event, and updates stats.
