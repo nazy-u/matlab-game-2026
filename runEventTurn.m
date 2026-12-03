@@ -38,9 +38,8 @@ set(statsPanel, 'String', statsSummary(stats, day, previousStats));
 
 drawScene(game, scene);
 changeText = describeChanges(previousStats, stats);
-set(storyPanel, 'String', event.Name + newline + newline + event.Story + ...
-    newline + newline + "You chose: " + choices(choiceIndex) + ...
-    newline + newline + changeText);
+set(storyPanel, 'String', "You Chose: " + choices(choiceIndex) + ...
+    newline + newline + "Stats Change: " + changeText);
 xlabel("");
 pause(1.5);
 set(statsPanel, 'String', statsSummary(stats, day));
@@ -61,6 +60,6 @@ end
 if isempty(changes)
     text = "No stats changed.";
 else
-    text = "Stat changes: " + strjoin(changes, " | ");
+    text = strjoin(changes, " | ");
 end
 end
