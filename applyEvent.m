@@ -15,7 +15,7 @@ if strcmp(name, "Nothing Happens")
 elseif strcmp(name, "The Pop Quiz")
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
-        if rand < 0.5
+        if rand < eventSuccessChance(stats, ["Grade", "Intelligence"])
             stats.Grade = min(100, stats.Grade + 10);
         else
             stats.Grade = min(100, stats.Grade + 5);
@@ -36,7 +36,8 @@ elseif strcmp(name, "Nodding Off")
 elseif strcmp(name, "The Group Project")
     if choice == 1
         stats.Grade = min(100, stats.Grade + 5);
-        if rand < 0.5
+        if rand < eventSuccessChance(stats, ...
+                ["Charisma", "Popularity", "Intelligence"])
             stats.Stress = max(0, stats.Stress - 5);
             stats.Fatigue = min(100, stats.Fatigue + 5);
         else
@@ -51,7 +52,8 @@ elseif strcmp(name, "The Group Project")
 
 elseif strcmp(name, "The Surprise Presentation")
     if choice == 1
-        if rand < 0.5
+        if rand < eventSuccessChance(stats, ...
+                ["Charisma", "Intelligence", "Grade"])
             stats.Grade = min(100, stats.Grade + 5);
             stats.Stress = min(100, stats.Stress + 3);
         else
@@ -69,7 +71,7 @@ elseif strcmp(name, "The Lost Item")
     if choice == 1
         stats.Popularity = min(100, stats.Popularity + 3);
     elseif choice == 2
-        if rand < 0.5
+        if rand < eventSuccessChance(stats, "Charisma")
             stats.Money = stats.Money + 15;
             stats.Stress = min(100, stats.Stress + 3);
         else
@@ -95,7 +97,7 @@ elseif strcmp(name, "The Jammed Locker")
 
 elseif strcmp(name, "The Lucky Vending Machine")
     if choice == 1
-        if rand < 0.5
+        if rand < eventSuccessChance(stats, ["Charisma", "Popularity"])
             stats.Hunger = min(100, stats.Hunger + 5);
             stats.Fatigue = max(0, stats.Fatigue - 5);
         else

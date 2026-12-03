@@ -38,6 +38,7 @@ number shown beside your choice.
 - `triggerRandomEvent.m` - filters eligible events and chooses one.
 - `completeEvent.m` - saves the chosen event's day and completion count.
 - `applyEvent.m` - changes stats when an event is completed or skipped.
+- `eventSuccessChance.m` - converts relevant stat ranks into event success odds.
 - `statsSummary.m` - formats stats for the game window.
 - `Frequency.m` and `Rarity.m` - small enums used by events.
 - `Guide to Events.md` and `Guide to Stats.md` - explain event and stat design.

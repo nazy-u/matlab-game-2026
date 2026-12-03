@@ -15,15 +15,15 @@ Money is tracked separately and is not capped.
 
 ## School stat
 
-The current prototype has one Grade value, used for all classes:
+The current prototype has one Grade value, used for all classes. Event odds
+use these grade ranks:
 
 | Grade points | Letter grade |
 |---:|:---:|
 | 81-100 | A |
 | 61-80 | B |
 | 41-60 | C |
-| 1-40 | D |
-| 0 | F |
+| 0-40 | D/F |
 
 The letter-grade conversion is a design reference; the game currently displays
 the numeric Grade value.
@@ -36,9 +36,19 @@ These represent skills that could affect future event outcomes:
 - Popularity
 - Charisma
 
-The prototype starts each at 50. Event odds do not yet use these stats.
+The prototype starts each at 50. These stats now affect success odds for
+selected events.
 
-The earlier design notes also proposed letter ranks for cumulative stats, but
-their ranges leave a gap between 85 and 95 and overlap at some boundaries.
-Ranks are not calculated in the current prototype, so those ranges need to be
-decided before adding a rank function.
+For Intelligence, Popularity, and Charisma, event odds use these ranks:
+
+| Score | Rank |
+|---:|:---:|
+| 75-100 | A/S |
+| 60-74 | B |
+| 40-59 | C |
+| 0-39 | D |
+
+When an event uses a stat, its rank adds to a 50% base success chance: A/S adds
+50 percentage points, B adds 25, C adds 0, and D subtracts 10. For events using
+multiple stats, the rank bonuses are averaged before they are added to 50%.
+Final chances are kept between 0% and 100%.

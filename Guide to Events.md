@@ -11,6 +11,10 @@ when both rarities are available. An event's frequency controls when it may
 appear again. Completion limits count completed events; a skipped event still
 starts its cooldown.
 
+Some outcomes use player ranks to modify a 50% success chance. Each relevant
+stat adds its rank bonus, and bonuses are averaged when more than one stat
+applies. See `Guide to Stats.md` for rank ranges and bonus values.
+
 Each event displays its own story and numbered choices in the panel under the
 scene. Press the number beside the choice you want. Event story and choice
 labels live in `createClassEvents.m` and `createSchoolEvents.m`; matching
@@ -28,8 +32,12 @@ These take place in the classroom and affect school or daily stats.
 
 ### The Pop Quiz (Common, Daily)
 
-- Focus on the quiz: +5 Fatigue and either +10 Grade or +5 Grade (50/50).
+- Focus on the quiz: +5 Fatigue and either +10 Grade on success or +5 Grade on
+  failure. Success chance uses the average of Grade and Intelligence ranks.
 - Take a laidback approach: +5 Grade without extra Fatigue.
+
+For example, Grade B (+25) and Intelligence C (+0) average to a +12.5 point
+bonus, making the focused quiz success chance 62.5%.
 
 ### Nodding Off (Common, Anytime)
 
@@ -38,8 +46,9 @@ These take place in the classroom and affect school or daily stats.
 
 ### The Group Project (Common, Daily)
 
-- Confront the partner (50/50): success gives +5 Grade, -5 Stress, +5 Fatigue;
-  failure gives +5 Grade, +10 Stress, +10 Fatigue.
+- Confront the partner: success gives +5 Grade, -5 Stress, +5 Fatigue; failure
+  gives +5 Grade, +10 Stress, +10 Fatigue. Success chance uses the average of
+  Charisma, Popularity, and Intelligence ranks.
 - Do the work yourself: +5 Grade, +5 Stress, +5 Fatigue.
 
 The prototype maps `1` to confronting the partner and `2` to doing the work
@@ -47,7 +56,7 @@ yourself.
 
 ### The Surprise Presentation (Rare, Daily)
 
-The prototype picks a 50/50 outcome:
+Success chance uses the average of Charisma, Intelligence, and Grade ranks:
 
 - Success: +5 Grade, +3 Stress.
 - Unsuccessful presentation: +3 Grade, +5 Stress.
@@ -78,7 +87,8 @@ the **Wait** choice is hidden.
 Choose whether to return the wallet, keep it, or walk away:
 
 - Turn it in: +3 Popularity.
-- Keep it: 50/50 chance of +$15 and +3 Stress, or +5 Stress if caught.
+- Keep it: Charisma rank modifies the 50% chance of +$15 and +3 Stress; if
+  caught, gain +5 Stress.
 - Walk away: no stat change.
 
 ### The Lost Assignment (Common, Daily)
@@ -93,8 +103,8 @@ Choose whether to return the wallet, keep it, or walk away:
 
 ### The Lucky Vending Machine (Common, Daily)
 
-- Try to get the snack (50/50): success gives +5 Hunger, -5 Fatigue; getting
-  caught gives +5 Stress.
+- Try to get the snack: Charisma and Popularity ranks modify the 50% chance of
+  success. Success gives +5 Hunger, -5 Fatigue; getting caught gives +5 Stress.
 - Skip: no stat change.
 
 ### The Dropped Stack (Common, Daily)
