@@ -19,6 +19,7 @@ number shown beside your choice.
 ## File structure
 
 - `main.m` - shows the title screen, creates the stats, and runs the day loop.
+- `BlinkEnd.m` - shows the ending after the tracked five-day school week.
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
 - `createClassEvents.m` and `createSchoolEvents.m` - define separate event
   lists, including editable story text and three choice labels per event.

@@ -34,7 +34,7 @@ completed = choiceIndex == 1 || ...
 previousStats = stats;
 stats = applyEvent(event.Name, choiceIndex, stats, place);
 events = completeEvent(events, event, day, completed);
-set(statsPanel, 'String', statsSummary(stats, previousStats));
+set(statsPanel, 'String', statsSummary(stats, day, previousStats));
 
 drawScene(game, scene);
 changeText = describeChanges(previousStats, stats);
@@ -43,7 +43,7 @@ set(storyPanel, 'String', event.Name + newline + newline + event.Story + ...
     newline + newline + changeText);
 xlabel("");
 pause(1.5);
-set(statsPanel, 'String', statsSummary(stats));
+set(statsPanel, 'String', statsSummary(stats, day));
 end
 
 function text = describeChanges(previousStats, stats)

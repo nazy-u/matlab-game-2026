@@ -1,71 +1,23 @@
-% Create ending screen
-scene = ones(12,16);
-
-% Add borders
+function BlinkEnd(game, stats, finalDay, storyPanel, choicePanels)
+scene = ones(12, 16);
 scene(1,:) = 555;
 scene(12,:) = 555;
+scene(6,8) = 243;
 
-% Display scene
-drawScene(game,scene);
-hold on
+drawScene(game, scene);
+title("SCHOOL WEEK COMPLETE");
 
-% Ending title
-text(384,90,'GAME COMPLETE', ...
-    'Color','cyan','FontSize',32, ...
-    'FontWeight','bold', ...
-    'HorizontalAlignment','center');
-
-text(384,140,'You reached age 30!', ...
-    'Color','white','FontSize',18, ...
-    'HorizontalAlignment','center');
-
-% Final stats title
-text(384,200,'FINAL STATS', ...
-    'Color','white','FontSize',22, ...
-    'FontWeight','bold', ...
-    'HorizontalAlignment','center');
-
-% Display final player stats
-text(180,250,"Health: " + health, ...
-    'Color','green','FontSize',18);
-
-text(180,290,"Stress: " + stress, ...
-    'Color','yellow','FontSize',18);
-
-text(180,330,"Grade: " + grade, ...
-    'Color','cyan','FontSize',18);
-
-text(180,370,"Fatigue: " + fatigue, ...
-    'Color','magenta','FontSize',18);
-
-% Final feedback
-if health >= 70 && stress <= 40
-    feedback = 'You maintained a healthy balance!';
+if stats.Grade >= 60
+    reflection = "You passed your classes. Keep balancing school and well-being.";
 else
-    feedback = 'Try to develop healthier habits!';
+    reflection = "School was challenging. A steady study plan could help next week.";
 end
 
-text(384,420,feedback, ...
-    'Color','white','FontSize',16, ...
-    'HorizontalAlignment','center');
-
-% Menu options
-text(384,470,'[1] PLAY AGAIN', ...
-    'Color','cyan','FontSize',18, ...
-    'HorizontalAlignment','center');
-
-text(384,510,'[2] EXIT GAME', ...
-    'Color','white','FontSize',16, ...
-    'HorizontalAlignment','center');
-
-hold off
-
-% Player input
-choice = getKeyboardInput(game);
-
-if choice == '1'
-    close all
-    startScreen
-elseif choice == '2'
-    close all
+set(storyPanel, 'String', sprintf([ ...
+    'You finished Day %d.\n\n%s\n\n' ...
+    'Final Grade: %d | Health: %d | Stress: %d | Popularity: %d'], ...
+    finalDay, char(reflection), stats.Grade, stats.Health, ...
+    stats.Stress, stats.Popularity));
+set(choicePanels, 'Visible', 'off');
+xlabel("");
 end
