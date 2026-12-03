@@ -9,9 +9,10 @@ choice = getKeyboardInput(game);
 actionTaken = choice == '1';
 completed = actionTaken || strcmp(event.Name, "The Group Project") || ...
     strcmp(event.Name, "The Dropped Stack");
+previousStats = stats;
 stats = applyEvent(event.Name, actionTaken, stats, place);
 events = completeEvent(events, event, day, completed);
-set(statsPanel, 'String', statsSummary(stats));
+set(statsPanel, 'String', statsSummary(stats, previousStats));
 
 drawScene(game, scene);
 if completed
@@ -19,5 +20,6 @@ if completed
 else
     title(event.Name + " - skipped");
 end
-pause(1);
+pause(1.5);
+set(statsPanel, 'String', statsSummary(stats));
 end

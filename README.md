@@ -21,7 +21,8 @@ Each of five days then shows one classroom event and one hallway event. Press
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
 - `createClassEvents.m` and `createSchoolEvents.m` - define separate event lists.
 - `runEventTurn.m` - displays a location, handles one event, and updates stats.
-- The game window keeps the current stats visible in a side panel.
+- The game window keeps the current stats visible in a side panel and briefly
+  shows signed changes beside stats affected by an event.
 - `simpleGameEngine.m` - draws sprites and reads keyboard input.
 - `triggerRandomEvent.m` - filters eligible events and chooses one.
 - `completeEvent.m` - saves the chosen event's day and completion count.
