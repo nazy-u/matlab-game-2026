@@ -12,15 +12,23 @@ main
 ```
 
 The game starts at the BLINK! title screen. Press `1` to start or `2` to exit.
-Each of five days then shows one classroom event and one hallway event. Press
-`1` to do an event or `2` to skip it.
+Each of five days then shows one classroom event and one hallway event. The
+scene appears above the event text and up to three numbered choices. Press the
+number shown beside your choice.
 
 ## File structure
 
 - `main.m` - shows the title screen, creates the stats, and runs the day loop.
 - `classroom.m` and `hallway.m` - return the sprite layouts for each location.
-- `createClassEvents.m` and `createSchoolEvents.m` - define separate event lists.
-- `runEventTurn.m` - displays a location, handles one event, and updates stats.
+- `createClassEvents.m` and `createSchoolEvents.m` - define separate event
+  lists, including editable story text and three choice labels per event.
+- `runEventTurn.m` - displays a location, story, and numbered choices, handles
+  the selected event option, and updates stats.
+- To customize an event, edit its story and `Choice1`, `Choice2`, or `Choice3`
+  text in the matching event-list file. Leave a choice empty to hide it.
+- Choice effects and completion tracking are selected by choice number in
+  `applyEvent.m` and `runEventTurn.m`; update those when adding or reordering
+  choices with different effects.
 - The game window keeps the current stats visible in a side panel and briefly
   shows signed changes beside stats affected by an event.
 - `simpleGameEngine.m` - draws sprites and reads keyboard input.

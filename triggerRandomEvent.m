@@ -39,6 +39,10 @@ end
 
 function event = makeFallbackEvent()
 event.Name = "Nothing Happens";
+event.Story = "Nothing happens.";
+event.Choice1 = "Wait";
+event.Choice2 = "Skip";
+event.Choice3 = "";
 event.Rarity = Rarity.Common;
 event.Frequency = Frequency.Anytime;
 event.MaxCompletions = Inf;

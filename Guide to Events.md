@@ -11,9 +11,10 @@ when both rarities are available. An event's frequency controls when it may
 appear again. Completion limits count completed events; a skipped event still
 starts its cooldown.
 
-In the current simple controls, press `1` to do the event and `2` to skip it.
-Some descriptions below include the fuller choice design for students to
-implement later; where the game uses a simplified result, that is noted.
+Each event displays its own story and numbered choices in the panel under the
+scene. Press the number beside the choice you want. Event story and choice
+labels live in `createClassEvents.m` and `createSchoolEvents.m`; matching
+stat effects are in `applyEvent.m`.
 
 ## Classroom events
 
@@ -73,16 +74,16 @@ The hallway version has no stat change.
 
 ### The Lost Item (Common, Daily)
 
-The fuller design is to return or keep a lost watch. The prototype uses a
-simple 50/50 result when the player chooses `1`:
+Choose whether to return the wallet, keep it, or walk away:
 
-- Success: +$15, +3 Stress.
-- Caught: +5 Stress.
+- Turn it in: +3 Popularity.
+- Keep it: 50/50 chance of +$15 and +3 Stress, or +5 Stress if caught.
+- Walk away: no stat change.
 
 ### The Lost Assignment (Common, Daily)
 
 - Keep and use it: +5 Grade, +5 Stress.
-- Skip: no stat change.
+- Return it: +3 Popularity.
 
 ### The Jammed Locker (Common, Daily)
 
