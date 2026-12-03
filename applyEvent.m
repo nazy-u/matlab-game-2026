@@ -2,7 +2,6 @@
 function [stats, outcome] = applyEvent(name, choice, stats, place, subject)
 
 outcome = "";
-subject = char(subject);
 
 if name == "Nothing Happens"
     if place == "Classroom"
@@ -30,7 +29,7 @@ elseif name == "The Pop Quiz"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
         % Random decimal 0-1 < 
-        if rand < eventSuccessChance(stats, [string(subject), "Intelligence"])
+        if rand < eventSuccessChance(stats, [subject, "Intelligence"])
             stats.(subject) = min(100, stats.(subject) + 10);
             outcome = "You stay focused through the last question and finish strong.";
 
@@ -80,7 +79,7 @@ elseif name == "The Group Project"
 elseif name == "The Surprise Presentation"
     if choice == 1
         if rand < eventSuccessChance(stats, ...
-                ["Charisma", "Intelligence", string(subject)])
+                ["Charisma", "Intelligence", subject])
             stats.(subject) = min(100, stats.(subject) + 5);
             stats.Stress = min(100, stats.Stress + 3);
             outcome = "You find your rhythm and deliver a clear presentation.";
