@@ -24,7 +24,8 @@ number shown beside your choice.
 - `createClassEvents.m` and `createSchoolEvents.m` - define separate event
   lists, including editable story text and three choice labels per event.
 - `runEventTurn.m` - displays a location, story, and numbered choices, handles
-  the selected event option, and updates stats.
+  the selected event option, shows its outcome and stat changes across two
+  Continue prompts, and updates stats.
 - For `Nothing Happens` in either location, choosing `Wait` rerolls the event
   up to three times. After that, `Wait` is hidden and the other choices remain.
 - To customize an event, edit its story and `Choice1`, `Choice2`, or `Choice3`

@@ -55,17 +55,40 @@ completed = selectedChoice == 1 || ...
     ["The Group Project", "The Lost Item", "The Lost Assignment", ...
     "The Dropped Stack", "Nodding Off", "The Pop Quiz"])));
 previousStats = stats;
-stats = applyEvent(event.Name, selectedChoice, stats, place);
+selectedLabel = choices(choiceIndex);
+[stats, outcome] = applyEvent(event.Name, selectedChoice, stats, place);
 events = completeEvent(events, event, day, completed);
-set(statsPanel, 'String', statsSummary(stats, day, previousStats));
 
 drawScene(game, scene);
-changeText = describeChanges(previousStats, stats);
-set(storyPanel, 'String', "You Chose: " + choices(choiceIndex) + ...
-    newline + newline + "Stats Change: " + changeText);
-xlabel("");
-pause(1.5);
+set(storyPanel, 'String', "You Chose: " + selectedLabel + ...
+    newline + newline + outcome);
+showContinueChoice(choicePanels);
+waitForContinue(game);
+
+if ~isequal(previousStats, stats)
+    set(statsPanel, 'String', statsSummary(stats, day, previousStats));
+    changeText = describeChanges(previousStats, stats);
+    set(storyPanel, 'String', "You Chose: " + selectedLabel + ...
+        newline + newline + "Stats Change: " + changeText);
+    waitForContinue(game);
+end
+
 set(statsPanel, 'String', statsSummary(stats, day));
+end
+
+function showContinueChoice(choicePanels)
+set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
+set(choicePanels(2:3), 'String', '', 'Visible', 'off');
+xlabel("");
+end
+
+function waitForContinue(game)
+while true
+    key = getKeyboardInput(game);
+    if strcmp(key, '1')
+        break
+    end
+end
 end
 
 function text = eventOddsText(eventName, choiceNumbers, stats)

@@ -20,7 +20,9 @@ beneath the event description.
 Each event displays its own story and numbered choices in the panel under the
 scene. Press the number beside the choice you want. Event story and choice
 labels live in `createClassEvents.m` and `createSchoolEvents.m`; matching
-stat effects are in `applyEvent.m`.
+stat effects and outcome dialogue are in `applyEvent.m`. After choosing, press
+**Continue** to read the outcome; if stats changed, press it again after
+reviewing the changes. Choices with no stat changes finish after one press.
 
 ## Classroom events
 
