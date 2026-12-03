@@ -20,10 +20,10 @@ ranks = strings(1, length(statNames));
 for i = 1:length(statNames)
     
     
-    statName = char(statNames(i));
+    statName = statNames(i);
     score = stats.(statName);
 
-    isSchoolGrade = any(string(statName) == ["Math", "English", "History", "Science"]);
+    isSchoolGrade = any(statName == ["Math", "English", "History", "Science"]);
     if isSchoolGrade
         if score >= 81
             bonus = bonus + 50;
