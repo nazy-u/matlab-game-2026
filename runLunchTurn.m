@@ -45,16 +45,16 @@ end
 
 previousStats = stats;
 [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
+stats.Hunger = min(100, stats.Hunger + 35);
 selectedOption = options(choice);
 if selectedOption == "Sit alone"
-    stats.Hunger = min(100, stats.Hunger + 35);
     outcome = "You enjoy a quiet lunch and feel full.";
 elseif selectedOption == "Sit with your clubmates"
     stats.Popularity = min(100, stats.Popularity + 3);
-    outcome = "You catch up with your clubmates and feel more included.";
+    outcome = "You enjoy lunch with your clubmates and feel more included.";
 else
     stats.Intelligence = min(100, stats.Intelligence + 3);
-    outcome = "You review classwork with the study group and learn something new.";
+    outcome = "You eat with the study group and learn something new.";
 end
 showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...
     storyPanel, choicePanels, showAllStats, previousStats, outcome);

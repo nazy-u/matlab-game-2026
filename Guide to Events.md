@@ -132,11 +132,12 @@ The prototype maps `1` to reading the note and `2` to returning the items.
 
 After the second class, the player can spend an hour in the cafeteria or skip
 the meal and use the lunch period to linger in the halls or study. Sitting
-alone in the cafeteria gives +35 Hunger. Sitting with clubmates gives
-+3 Popularity when Club Hangout is unlocked; sitting with the study group gives
-+3 Intelligence when Study Group is unlocked. Skipping lunch to study gives
-+3 to a chosen subject and +5 Fatigue. Hunger decreases by 5 for each awake
-hour, including the lunch hour.
+at any cafeteria table restores +35 Hunger. Sitting with clubmates also gives
++3 Popularity when Club Hangout is unlocked; sitting with the study group also
+gives +3 Intelligence when Study Group is unlocked. Skipping lunch to study or
+linger in the halls does not restore Hunger. Skipping lunch to study gives +3
+to a chosen subject and +5 Fatigue. Hunger decreases by 5 for each awake hour,
+including the lunch hour.
 
 ### The Wandering Kitten (Rare, Once)
 
