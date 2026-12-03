@@ -25,6 +25,7 @@ for i = 1:length(fields)
     end
 end
 
+lines{length(fields) + 3} = '';
 lines{length(fields) + 4} = 'Press 9 to switch stats';
 text = strjoin(lines, sprintf('\n'));
 end
