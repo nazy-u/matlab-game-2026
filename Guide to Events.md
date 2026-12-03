@@ -26,7 +26,7 @@ stat effects and outcome dialogue are in `applyEvent.m`. After choosing, press
 **Continue** to read the outcome; if stats changed, press it again after
 reviewing the changes. Choices with no stat changes finish after one press.
 Press **9** during an event or Continue screen to switch the stats panel
-between daily stats and school/cumulative stats.
+between daily stats and **Academics & Skills**.
 
 ## Classroom events
 

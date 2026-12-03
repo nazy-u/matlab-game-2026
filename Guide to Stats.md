@@ -37,8 +37,8 @@ These are cumulative skills that affect selected event outcomes:
 The game starts each at 50.
 
 Press **9** during an event to switch the side panel between daily stats and
-school/cumulative stats. The latter shows all four subject grades, skills, and
-Money.
+**Academics & Skills**. That view groups all four subject grades separately
+from cumulative skills and Money.
 
 For Intelligence, Popularity, and Charisma, event odds use these ranks:
 
