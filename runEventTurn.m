@@ -1,38 +1,61 @@
 function [events, stats] = runEventTurn( ...
     game, scene, events, day, place, stats, statsPanel, storyPanel, choicePanels)
 event = triggerRandomEvent(events, day);
+waitRerolls = 0;
 
-drawScene(game, scene);
-title(place + " - Day " + day);
-set(gca, 'XTick', [], 'YTick', []);
-choices = [event.Choice1, event.Choice2, event.Choice3];
-choices = choices(choices ~= "");
-if isempty(choices)
-    error('Event "%s" must have at least one choice.', event.Name);
-end
+while true
+    drawScene(game, scene);
+    title(place + " - Day " + day);
+    set(gca, 'XTick', [], 'YTick', []);
 
-set(storyPanel, 'String', event.Name + newline + newline + event.Story);
-for i = 1:3
-    if i <= length(choices)
-        set(choicePanels(i), 'String', i + ". " + choices(i), 'Visible', 'on');
-    else
-        set(choicePanels(i), 'String', '', 'Visible', 'off');
+    choices = [event.Choice1, event.Choice2, event.Choice3];
+    choices = choices(choices ~= "");
+    choiceNumbers = 1:length(choices);
+
+    canReroll = strcmp(place, "Hallway") && ...
+        strcmp(event.Name, "Nothing Happens") && waitRerolls < 3;
+    if canReroll
+        choices(1) = "Wait (reroll " + (waitRerolls + 1) + "/3)";
+    elseif strcmp(place, "Hallway") && ...
+            strcmp(event.Name, "Nothing Happens") && waitRerolls == 3
+        choices = choices(2);
+        choiceNumbers = 2;
     end
+
+    if isempty(choices)
+        error('Event "%s" must have at least one choice.', event.Name);
+    end
+
+    set(storyPanel, 'String', event.Name + newline + newline + event.Story);
+    for i = 1:3
+        if i <= length(choices)
+            set(choicePanels(i), 'String', i + ". " + choices(i), 'Visible', 'on');
+        else
+            set(choicePanels(i), 'String', '', 'Visible', 'off');
+        end
+    end
+
+    choiceIndex = 0;
+    while ~any(choiceIndex == 1:length(choices))
+        key = getKeyboardInput(game);
+        choiceIndex = str2double(key);
+    end
+
+    selectedChoice = choiceNumbers(choiceIndex);
+    if canReroll && selectedChoice == 1
+        waitRerolls = waitRerolls + 1;
+        event = triggerRandomEvent(events, day);
+        continue
+    end
+    break
 end
 
-choiceIndex = 0;
-validChoices = 1:length(choices);
-while ~any(choiceIndex == validChoices)
-    key = getKeyboardInput(game);
-    choiceIndex = str2double(key);
-end
-
-completed = choiceIndex == 1 || ...
-    (choiceIndex == 2 && any(strcmp(event.Name, ...
+completed = selectedChoice == 1 || ...
+    (selectedChoice == 2 && any(strcmp(event.Name, ...
     ["The Group Project", "The Lost Item", "The Lost Assignment", ...
     "The Dropped Stack", "Nodding Off"])));
 previousStats = stats;
-stats = applyEvent(event.Name, choiceIndex, stats, place);
+stats = applyEvent(event.Name, selectedChoice, stats, place);
 events = completeEvent(events, event, day, completed);
 set(statsPanel, 'String', statsSummary(stats, day, previousStats));
 

@@ -70,7 +70,8 @@ These take place outside the classroom, between classes.
 - Focus on class: +3 Grade.
 - Daydream: -3 Fatigue, -3 Stress.
 
-The hallway version has no stat change.
+In the hallway, choose **Wait** to reroll the event, up to three times, or
+**Take a breather** to reduce Fatigue and Stress by 3.
 
 ### The Lost Item (Common, Daily)
 
