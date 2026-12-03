@@ -12,14 +12,13 @@ while true
     choices = choices(choices ~= "");
     choiceNumbers = 1:length(choices);
 
-    canReroll = strcmp(place, "Hallway") && ...
-        strcmp(event.Name, "Nothing Happens") && waitRerolls < 3;
-    if canReroll
-        choices(1) = "Wait (reroll " + (waitRerolls + 1) + "/3)";
-    elseif strcmp(place, "Hallway") && ...
-            strcmp(event.Name, "Nothing Happens") && waitRerolls == 3
-        choices = choices(2);
-        choiceNumbers = 2;
+    waitChoice = find(choices == "Wait", 1);
+    canReroll = strcmp(event.Name, "Nothing Happens") && ~isempty(waitChoice);
+    if canReroll && waitRerolls < 3
+        choices(waitChoice) = "Wait (reroll " + (waitRerolls + 1) + "/3)";
+    elseif canReroll
+        choices(waitChoice) = [];
+        choiceNumbers(waitChoice) = [];
     end
 
     if isempty(choices)
@@ -42,7 +41,7 @@ while true
     end
 
     selectedChoice = choiceNumbers(choiceIndex);
-    if canReroll && selectedChoice == 1
+    if canReroll && selectedChoice == waitChoice
         waitRerolls = waitRerolls + 1;
         event = triggerRandomEvent(events, day);
         continue

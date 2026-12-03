@@ -24,6 +24,7 @@ These take place in the classroom and affect school or daily stats.
 
 - Focus on class: +3 Grade.
 - Daydream: -3 Fatigue, -3 Stress.
+- Wait: reroll the event, up to three times.
 
 ### The Pop Quiz (Common, Daily)
 
@@ -71,7 +72,8 @@ These take place outside the classroom, between classes.
 - Daydream: -3 Fatigue, -3 Stress.
 
 In the hallway, choose **Wait** to reroll the event, up to three times, or
-**Take a breather** to reduce Fatigue and Stress by 3.
+**Take a breather** to reduce Fatigue and Stress by 3. After three rerolls,
+the **Wait** choice is hidden.
 
 ### The Lost Item (Common, Daily)
 

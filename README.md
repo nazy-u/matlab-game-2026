@@ -25,8 +25,8 @@ number shown beside your choice.
   lists, including editable story text and three choice labels per event.
 - `runEventTurn.m` - displays a location, story, and numbered choices, handles
   the selected event option, and updates stats.
-- In the hallway, choosing `Wait` for `Nothing Happens` rerolls the event up
-  to three times; after that, only `Take a breather` is available.
+- For `Nothing Happens` in either location, choosing `Wait` rerolls the event
+  up to three times. After that, `Wait` is hidden and the other choices remain.
 - To customize an event, edit its story and `Choice1`, `Choice2`, or `Choice3`
   text in the matching event-list file. Leave a choice empty to hide it.
 - Choice effects and completion tracking are selected by choice number in
