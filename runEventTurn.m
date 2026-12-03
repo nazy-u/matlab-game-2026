@@ -1,4 +1,4 @@
-function [events, stats] = runEventTurn(game, scene, events, day, place, stats)
+function [events, stats] = runEventTurn(game, scene, events, day, place, stats, statsPanel)
 event = triggerRandomEvent(events, day);
 
 drawScene(game, scene);
@@ -11,6 +11,7 @@ completed = actionTaken || strcmp(event.Name, "The Group Project") || ...
     strcmp(event.Name, "The Dropped Stack");
 stats = applyEvent(event.Name, actionTaken, stats, place);
 events = completeEvent(events, event, day, completed);
+set(statsPanel, 'String', statsSummary(stats));
 
 drawScene(game, scene);
 if completed
@@ -18,6 +19,5 @@ if completed
 else
     title(event.Name + " - skipped");
 end
-xlabel(statsSummary(stats));
 pause(1);
 end
