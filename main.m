@@ -1,9 +1,13 @@
+% Clear everything
 clear
 clc
 close all
 
 game = simpleGameEngine('retro_pack.png', 16, 16, 3);
 
+% Start Screen
+
+% Walls & Sprites
 startScene = ones(12, 16);
 startScene(1,:) = 555;
 startScene(12,:) = 555;
@@ -12,6 +16,7 @@ startScene(6,8) = 243;
 drawScene(game, startScene);
 hold on
 
+% Text overlayed on top the start-screen
 menuText = [
     text(384, 110, 'BLINK!','Color', 'cyan', 'FontSize', 36, 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
     text(384, 160, 'Gone Before You Know It.','Color', 'white', 'FontSize', 14, 'HorizontalAlignment', 'center');
@@ -23,7 +28,9 @@ menuText = [
 
 hold off
 
+% Get input from player
 choice = getKeyboardInput(game);
+
 
 if choice ~= '1'
     return
@@ -48,10 +55,13 @@ stats = struct(...
     'Charisma', 50, ...
     'Popularity', 50);
 
+% Initialize starter variables
 currentDay = 1;
 currentTime = 6 * 60;
 showAllStats = false;
 totalDays = 5;
+
+% Side panel holding stats
 statsPanel = annotation(game.my_figure, 'textbox', [0.025, 0.48, 0.2, 0.46], ...
     'String', statsSummary(stats, currentDay, currentTime, showAllStats), ...
     'FontSize', 12, ...
@@ -60,16 +70,19 @@ statsPanel = annotation(game.my_figure, 'textbox', [0.025, 0.48, 0.2, 0.46], ...
     'Color', 'white', ...
     'EdgeColor', 'white');
 
+% Main panel holding event/story options
 annotation(game.my_figure, 'rectangle', [0.025, 0.025, 0.95, 0.43], ...
     'FaceColor', [0.08, 0.08, 0.08], ...
     'Color', 'white');
-storyPanel = annotation(game.my_figure, 'textbox', [0.045, 0.18, 0.91, 0.26], ...
+
+storyPanel = annotation(game.my_figure, 'textbox', [0.045, 0.18, 0.91, 0.26], ... % New textbox %distance from left, bottom, width, height
     'String', '', ...
     'FontSize', 12, ...
     'VerticalAlignment', 'middle', ...
     'BackgroundColor', [0.15, 0.15, 0.15], ...
     'Color', 'white', ...
     'EdgeColor', 'white');
+
 choicePanels = gobjects(1, 3);
 choicePositions = [0.045, 0.055, 0.29, 0.1; ...
     0.355, 0.055, 0.29, 0.1; ...
