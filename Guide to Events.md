@@ -96,8 +96,8 @@ After three rerolls, the **Wait** choice is hidden.
 Choose whether to return the wallet, keep it, or walk away:
 
 - Turn it in: +3 Popularity.
-- Keep it: Charisma rank modifies the 50% chance of +$15 and +3 Stress; if
-  caught, gain +5 Stress.
+- Keep it: Charisma rank affects whether anyone notices. If you go unnoticed,
+  gain +3 Stress; if caught, gain +5 Stress.
 - Walk away: no stat change.
 
 ### The Lost Assignment (Common, Daily)

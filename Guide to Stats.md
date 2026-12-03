@@ -11,8 +11,6 @@ These values are kept between events and stay between 0 and 100:
 | Fatigue | 20 | How tired the player is |
 | Stress | 30 | How stressed the player is |
 
-Money is tracked separately and is not capped.
-
 ## School stats
 
 Each subject has its own grade from 0 to 100. Event odds use these grade ranks:
@@ -38,7 +36,7 @@ The game starts each at 50.
 
 Press **9** during an event to switch the side panel between daily stats and
 the **Subjects** and **Skills** view. The alternate view shows the four
-subject grades and cumulative skills without the day/time, Health, or Money.
+subject grades and cumulative skills without the day/time or Health.
 
 For Intelligence, Popularity, and Charisma, event odds use these ranks:
 

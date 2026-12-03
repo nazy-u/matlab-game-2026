@@ -96,9 +96,8 @@ elseif strcmp(name, "The Lost Item")
         outcome = "You bring the wallet to the office, where its owner can find it.";
     elseif choice == 2
         if rand < eventSuccessChance(stats, "Charisma")
-            stats.Money = stats.Money + 15;
             stats.Stress = min(100, stats.Stress + 3);
-            outcome = "You pocket the cash before anyone notices.";
+            outcome = "You slip away unnoticed, but feel uneasy about keeping the wallet.";
         else
             stats.Stress = min(100, stats.Stress + 5);
             outcome = "A nearby student spots you and calls you out.";
