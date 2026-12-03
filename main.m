@@ -1,3 +1,7 @@
+% Runs the bulk of the setup/loop execution,
+% Calls other helper functions like currentTime or statsSummary 
+% Instead of packing everything into one file.
+
 % Clear everything
 clear
 clc
@@ -42,6 +46,7 @@ set(game.my_figure, 'Position', [100, 100, 1300, 950]);
 sceneAxes = ancestor(game.my_image, 'axes');
 set(sceneAxes, 'Units', 'normalized', 'Position', [0.24, 0.46, 0.75, 0.52]);
 
+% Array to hold stat values
 stats = struct(...
     'Health', 100, ...
     'Hunger', 100, ...
@@ -57,7 +62,11 @@ stats = struct(...
 
 % Initialize starter variables
 currentDay = 1;
+
+% Set time to 6:00 AM (360 minutes)
 currentTime = 6 * 60;
+
+% Variable for alternative stat panel
 showAllStats = false;
 totalDays = 5;
 
@@ -65,10 +74,10 @@ totalDays = 5;
 statsPanel = annotation(game.my_figure, 'textbox', [0.025, 0.48, 0.2, 0.46], ...
     'String', statsSummary(stats, currentDay, currentTime, showAllStats), ...
     'FontSize', 12, ...
-    'VerticalAlignment', 'middle', ...
-    'BackgroundColor', [0.1, 0.1, 0.1], ...
-    'Color', 'white', ...
-    'EdgeColor', 'white');
+    'VerticalAlignment', 'middle', ... % Center vertically
+    'BackgroundColor', [0.1, 0.1, 0.1], ... 
+    'Color', 'white', ... % Color of text
+    'EdgeColor', 'white'); % Border color
 
 % Main panel holding event/story options
 annotation(game.my_figure, 'rectangle', [0.025, 0.025, 0.95, 0.43], ...
