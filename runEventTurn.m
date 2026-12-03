@@ -42,7 +42,7 @@ while true
     choiceIndex = 0;
     while ~any(choiceIndex == 1:length(choices))
         key = getKeyboardInput(game);
-        if strcmpi(key, 's')
+        if strcmp(key, '9')
             showAllStats = ~showAllStats;
             set(statsPanel, 'String', ...
                 statsSummary(stats, day, currentTime, showAllStats));
@@ -101,7 +101,7 @@ function showAllStats = waitForContinue( ...
     game, statsPanel, stats, day, currentTime, showAllStats)
 while true
     key = getKeyboardInput(game);
-    if strcmpi(key, 's')
+    if strcmp(key, '9')
         showAllStats = ~showAllStats;
         set(statsPanel, 'String', ...
             statsSummary(stats, day, currentTime, showAllStats));

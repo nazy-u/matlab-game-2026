@@ -8,23 +8,23 @@ else
     fields = {'Health', 'Hunger', 'Fatigue', 'Stress'};
 end
 
-lines = cell(length(fields) + 3, 1);
+lines = cell(length(fields) + 4, 1);
 lines{1} = title;
-lines{2} = sprintf('Day %d - %s', currentDay, formatGameTime(currentTime));
-lines{3} = 'Press S to switch stats';
+lines{2} = sprintf('Day %d: %s', currentDay, formatGameTime(currentTime));
 
 for i = 1:length(fields)
     name = fields{i};
-    lines{i + 3} = sprintf('%s: %g', name, stats.(name));
+    lines{i + 2} = sprintf('%s: %g', name, stats.(name));
 
     if nargin > 4
         change = stats.(name) - previousStats.(name);
         if change ~= 0
-            lines{i + 3} = sprintf('%s: %g (%+g)', ...
+            lines{i + 2} = sprintf('%s: %g (%+g)', ...
                 name, stats.(name), change);
         end
     end
 end
 
+lines{length(fields) + 4} = 'Press 9 to switch stats';
 text = strjoin(lines, sprintf('\n'));
 end

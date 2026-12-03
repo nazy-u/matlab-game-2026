@@ -14,7 +14,7 @@ main
 The game starts at the BLINK! title screen. Press `1` to start or `2` to exit.
 Each of five days runs Math, English, History, then Science, with a hallway
 activity after each class. The day starts at 8:00 AM; classes take 45 minutes
-and hallway activities take 15 minutes. Press `S` to switch the stats panel
+and hallway activities take 15 minutes. Press `9` to switch the stats panel
 between daily stats and school/cumulative stats.
 
 ## File structure
