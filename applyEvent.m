@@ -34,8 +34,8 @@ elseif name == "The Pop Quiz"
             outcome = "You stay focused through the last question and finish strong.";
 
         else
-            stats.(subject) = min(100, stats.(subject) + 5);
-            outcome = "A tricky question slows you down, but you still earn some credit.";
+            stats.(subject) = max(0, stats.(subject) - 3);
+            outcome = "You miss several questions and lose 3 points in the subject.";
    
         end
     elseif choice == 2
@@ -56,16 +56,17 @@ elseif name == "Nodding Off"
 
 elseif name == "The Group Project"
     if choice == 1
-        stats.(subject) = min(100, stats.(subject) + 5);
         if rand < eventSuccessChance(stats, ...
                 ["Charisma", "Popularity", "Intelligence"])
+            stats.(subject) = min(100, stats.(subject) + 5);
             stats.Stress = max(0, stats.Stress - 5);
             stats.Fatigue = min(100, stats.Fatigue + 5);
             outcome = "Your partner listens, and you agree on a plan for the project.";
         else
+            stats.(subject) = max(0, stats.(subject) - 3);
             stats.Stress = min(100, stats.Stress + 10);
             stats.Fatigue = min(100, stats.Fatigue + 10);
-            outcome = "The conversation turns tense, so you end up doing extra work.";
+            outcome = "The conversation turns tense, and you lose 3 points in the subject.";
         end
     elseif choice == 2
         stats.(subject) = min(100, stats.(subject) + 5);
@@ -84,9 +85,9 @@ elseif name == "The Surprise Presentation"
             stats.Stress = min(100, stats.Stress + 3);
             outcome = "You find your rhythm and deliver a clear presentation.";
         else
-            stats.(subject) = min(100, stats.(subject) + 3);
+            stats.(subject) = max(0, stats.(subject) - 3);
             stats.Stress = min(100, stats.Stress + 5);
-            outcome = "You lose your place once or twice, but make it to the end.";
+            outcome = "You lose your place and 3 points in the subject.";
         end
     elseif choice == 2
         outcome = "You decide not to present and quietly return to your seat.";

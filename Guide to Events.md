@@ -48,7 +48,7 @@ These take place in the classroom and affect school or daily stats.
 ### The Pop Quiz (Common, Anytime)
 
 - Focus on the quiz: +5 Fatigue and either +10 to the current subject grade on
-  success or +5 on failure. Success chance uses the average of that subject's
+  success or -3 on failure. Success chance uses the average of that subject's
   grade and Intelligence ranks.
 - Take a laidback approach: +5 to the current subject grade without extra
   Fatigue.
@@ -63,8 +63,8 @@ The quiz can appear in consecutive classes, up to three times total.
 ### The Group Project (Common, Daily)
 
 - Confront the partner: success gives +5 to the current subject grade, -5
-  Stress, +5 Fatigue; failure gives +5 to the subject grade, +10 Stress, +10
-  Fatigue. Success chance uses the average of
+  Stress, +5 Fatigue; failure loses 3 subject points and gives +10 Stress,
+  +10 Fatigue. Success chance uses the average of
   Charisma, Popularity, and Intelligence ranks.
 - Do the work yourself: +5 to the current subject grade, +5 Stress, +5 Fatigue.
 
@@ -78,7 +78,7 @@ subject's grade rank. It can appear in consecutive classes, up to two times
 total:
 
 - Success: +5 to the subject grade, +3 Stress.
-- Unsuccessful presentation: +3 to the subject grade, +5 Stress.
+- Unsuccessful presentation: -3 to the subject grade, +5 Stress.
 
 ### The Struggling Classmate (Rare, Once)
 
