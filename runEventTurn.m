@@ -3,6 +3,10 @@ function [events, stats, showAllStats] = runEventTurn( ...
     statsPanel, storyPanel, choicePanels, showAllStats)
 event = triggerRandomEvent(events, day);
 waitRerolls = 0;
+classIntro = "";
+if place == "Classroom"
+    classIntro = "You entered " + subject + " class." + newline + newline;
+end
 
 while true
     drawScene(game, scene);
@@ -29,7 +33,8 @@ while true
     end
 
     oddsText = eventOddsText(event.Name, choiceNumbers, stats, subject);
-    set(storyPanel, 'String', event.Name + newline + event.Story + oddsText);
+    set(storyPanel, 'String', ...
+        classIntro + event.Name + newline + event.Story + oddsText);
     for i = 1:3
         if i <= length(choices)
             set(choicePanels(i), 'String', i + ". " + choices(i), 'Visible', 'on');
