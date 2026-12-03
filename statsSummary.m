@@ -3,7 +3,7 @@ if showAllStats
     groupNames = {'Subjects:', 'Skills:'};
     groups = {{'Math', 'English', 'History', 'Science'}, ...
         {'Intelligence', 'Charisma', 'Popularity'}};
-    lines = {sprintf('Day %d', currentDay); ''};
+    lines = {'SUBJECTS & SKILLS'; ''};
 else
     title = 'DAILY STATS';
     groupNames = {'HEALTH & NEEDS'};

@@ -8,8 +8,7 @@ while true
     drawScene(game, scene);
     set(statsPanel, 'String', ...
         statsSummary(stats, day, currentTime, showAllStats));
-    title(place + " - " + subject + " - Day " + day + ...
-        " - " + string(formatGameTime(currentTime)));
+    title(place);
     set(gca, 'XTick', [], 'YTick', []);
 
     choices = [event.Choice1, event.Choice2, event.Choice3];
