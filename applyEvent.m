@@ -20,6 +20,8 @@ elseif strcmp(name, "The Pop Quiz")
         else
             stats.Grade = min(100, stats.Grade + 5);
         end
+    elseif choice == 2
+        stats.Grade = min(100, stats.Grade + 5);
     end
 
 elseif strcmp(name, "Nodding Off")

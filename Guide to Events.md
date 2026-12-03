@@ -28,10 +28,8 @@ These take place in the classroom and affect school or daily stats.
 
 ### The Pop Quiz (Common, Daily)
 
-The player takes a quiz. The prototype picks a 50/50 outcome:
-
-- Success: +10 Grade, +5 Fatigue.
-- Not quite: +5 Grade, +5 Fatigue.
+- Focus on the quiz: +5 Fatigue and either +10 Grade or +5 Grade (50/50).
+- Take a laidback approach: +5 Grade without extra Fatigue.
 
 ### Nodding Off (Common, Anytime)
 
