@@ -94,7 +94,6 @@ tutorialPages = [
     "Keep an eye on Hunger, Stress, and Fatigue while working toward your grades. Hunger drops by 5 each hour you're awake.";
     "Press 9 to switch to Subjects and Skills and check your raw scores in each class.";
     "Each class activity takes 45 minutes and each hallway activity takes 15. School starts at 8:00 AM, and the day ends at 12:00 AM. Plan your time carefully!";
-    "After your second class, choose the cafeteria or use the lunch hour to study or linger in the halls.";
     "At the end of the week, you'll see all your stats and how you did."
 ];
 
