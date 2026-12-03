@@ -7,32 +7,41 @@ subject = char(subject);
 if name == "Nothing Happens"
     if place == "Classroom"
         if choice == 1
+            % Increase players grade in that subject by 3, 
+            % with upper limit 100
+
             stats.(subject) = min(100, stats.(subject) + 3);
-            outcome = "You follow the lesson and catch an important detail.";
+            outcome = "You focus intently on the lesson, and learn something new.";
+
         elseif choice == 2
+
             stats.Fatigue = max(0, stats.Fatigue - 3);
             stats.Stress = max(0, stats.Stress - 3);
-            outcome = "You let your thoughts drift and feel a little calmer.";
+            outcome = "You lay your head down and dream about being home.";
+
         end
     elseif choice == 2
         stats.Fatigue = max(0, stats.Fatigue - 3);
         stats.Stress = max(0, stats.Stress - 3);
-        outcome = "You take a quiet breather before the bell.";
+        outcome = "You slouch back on a locker and try to relax before class starts.";
     end
 
 elseif name == "The Pop Quiz"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 5);
+        % Random decimal 0-1 < 
         if rand < eventSuccessChance(stats, [string(subject), "Intelligence"])
             stats.(subject) = min(100, stats.(subject) + 10);
             outcome = "You stay focused through the last question and finish strong.";
+
         else
             stats.(subject) = min(100, stats.(subject) + 5);
             outcome = "A tricky question slows you down, but you still earn some credit.";
+   
         end
     elseif choice == 2
         stats.(subject) = min(100, stats.(subject) + 5);
-        outcome = "You take the quiz at an easy pace and pick up a few points.";
+        outcome = "You relax and take the quiz at your own pace.";
     end
 
 elseif name == "Nodding Off"
