@@ -76,11 +76,10 @@ if selectedOption == "Sit alone"
     outcome = "You enjoy a quiet lunch and feel full.";
 elseif selectedOption == "Sit with your clubmates"
     stats.Popularity = min(100, stats.Popularity + 4);
-    stats.Stress = max(0, stats.Stress - 2);
+    stats.Stress = max(0, stats.Stress - 5);
     outcome = "You enjoy lunch with your clubmates and feel more included.";
 else
     stats.Intelligence = min(100, stats.Intelligence + 4);
-    stats.Fatigue = min(100, stats.Fatigue + 2);
     outcome = "You eat with the study group and learn something new.";
 end
 
@@ -118,8 +117,8 @@ else
     previousStats = stats;
     subject = subjects(choice - 1);
     stats.(subject) = min(100, stats.(subject) + 5);
-    stats.Fatigue = min(100, stats.Fatigue + 8);
-    stats.Stress = min(100, stats.Stress + 4);
+    stats.Fatigue = min(100, stats.Fatigue + 5);
+    stats.Stress = min(100, stats.Stress + 5);
     [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
     outcome = "You study " + subject + " and make progress.";
     showAllStats = showLunchOutcome(game, stats, day, currentTime, statsPanel, ...

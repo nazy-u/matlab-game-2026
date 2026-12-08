@@ -30,20 +30,20 @@ elseif name == "The Pop Quiz"
         % Random decimal 0-1 < 
         if rand < eventSuccessChance(stats, [subject, "Intelligence"])
             stats.(subject) = min(100, stats.(subject) + 8);
-            stats.Fatigue = min(100, stats.Fatigue + 8);
-            stats.Stress = min(100, stats.Stress + 4);
+            stats.Fatigue = min(100, stats.Fatigue + 5);
+            stats.Stress = min(100, stats.Stress + 5);
             outcome = "You stay focused through the last question and finish strong.";
 
         else
             stats.(subject) = max(0, stats.(subject) - 5);
-            stats.Fatigue = min(100, stats.Fatigue + 12);
-            stats.Stress = min(100, stats.Stress + 18);
+            stats.Fatigue = min(100, stats.Fatigue + 10);
+            stats.Stress = min(100, stats.Stress + 15);
             outcome = "You miss several questions and lose 5 points in the subject.";
    
         end
     elseif choice == 2
         stats.(subject) = min(100, stats.(subject) + 3);
-        stats.Fatigue = max(0, stats.Fatigue - 4);
+        stats.Fatigue = max(0, stats.Fatigue - 5);
         stats.Stress = max(0, stats.Stress - 5);
         outcome = "You relax, take the quiz at your own pace, and avoid extra pressure.";
     end
@@ -51,12 +51,11 @@ elseif name == "The Pop Quiz"
 elseif name == "Nodding Off"
     if choice == 1
         stats.Fatigue = min(100, stats.Fatigue + 10);
-        stats.Stress = min(100, stats.Stress + 3);
         stats.(subject) = min(100, stats.(subject) + 4);
         outcome = "You fight to keep your eyes open and catch a little more of the lesson.";
     else
-        stats.Fatigue = max(0, stats.Fatigue - 12);
-        stats.Stress = max(0, stats.Stress - 8);
+        stats.Fatigue = max(0, stats.Fatigue - 10);
+        stats.Stress = max(0, stats.Stress - 10);
         outcome = "You rest your head for a moment and wake feeling refreshed.";
     end
 
@@ -65,23 +64,22 @@ elseif name == "The Group Project"
         if rand < eventSuccessChance(stats, ...
                 ["Charisma", "Popularity", "Intelligence"])
             stats.(subject) = min(100, stats.(subject) + 5);
-            stats.Stress = max(0, stats.Stress - 6);
-            stats.Fatigue = min(100, stats.Fatigue + 6);
+            stats.Stress = max(0, stats.Stress - 5);
+            stats.Fatigue = min(100, stats.Fatigue + 5);
             stats.Popularity = min(100, stats.Popularity + 3);
             outcome = "Your partner listens, and you agree on a plan for the project.";
         else
             stats.(subject) = max(0, stats.(subject) - 5);
             stats.Stress = min(100, stats.Stress + 20);
-            stats.Fatigue = min(100, stats.Fatigue + 16);
+            stats.Fatigue = min(100, stats.Fatigue + 15);
             outcome = "The conversation turns tense, and you lose 5 points in the subject.";
         end
     elseif choice == 2
         stats.(subject) = min(100, stats.(subject) + 6);
-        stats.Stress = min(100, stats.Stress + 14);
-        stats.Fatigue = min(100, stats.Fatigue + 12);
+        stats.Stress = min(100, stats.Stress + 10);
+        stats.Fatigue = min(100, stats.Fatigue + 10);
         outcome = "You take over the project and get the work done yourself.";
     elseif choice == 3
-        stats.Stress = min(100, stats.Stress + 2);
         outcome = "You step away from the argument and leave the project for now.";
     end
 
@@ -92,16 +90,15 @@ elseif name == "The Surprise Presentation"
             stats.(subject) = min(100, stats.(subject) + 6);
             stats.Intelligence = min(100, stats.Intelligence + 3);
             stats.Stress = min(100, stats.Stress + 5);
-            stats.Fatigue = min(100, stats.Fatigue + 4);
+            stats.Fatigue = min(100, stats.Fatigue + 5);
             outcome = "You find your rhythm and deliver a clear presentation.";
         else
             stats.(subject) = max(0, stats.(subject) - 5);
             stats.Stress = min(100, stats.Stress + 20);
-            stats.Fatigue = min(100, stats.Fatigue + 12);
+            stats.Fatigue = min(100, stats.Fatigue + 10);
             outcome = "You lose your place and 5 points in the subject.";
         end
     elseif choice == 2
-        stats.Stress = min(100, stats.Stress + 2);
         outcome = "You decide not to present and quietly return to your seat.";
     end
 
@@ -109,8 +106,7 @@ elseif name == "The Struggling Classmate"
     if choice == 1
         stats.(subject) = min(100, stats.(subject) + 4);
         stats.Popularity = min(100, stats.Popularity + 4);
-        stats.Fatigue = min(100, stats.Fatigue + 7);
-        stats.Stress = min(100, stats.Stress + 2);
+        stats.Fatigue = min(100, stats.Fatigue + 5);
         outcome = "You walk your classmate through the lesson until it clicks.";
     elseif choice == 2
         outcome = "You apologize and head to class, leaving them to find another time to study.";
@@ -119,16 +115,16 @@ elseif name == "The Struggling Classmate"
 elseif name == "The Lost Item"
     if choice == 1
         stats.Popularity = min(100, stats.Popularity + 5);
-        stats.Stress = max(0, stats.Stress - 2);
+        stats.Stress = max(0, stats.Stress - 5);
         outcome = "You bring the wallet to the office, where its owner can find it.";
     elseif choice == 2
         if rand < eventSuccessChance(stats, "Charisma")
-            stats.Stress = min(100, stats.Stress + 12);
-            stats.Fatigue = min(100, stats.Fatigue + 4);
+            stats.Stress = min(100, stats.Stress + 10);
+            stats.Fatigue = min(100, stats.Fatigue + 5);
             outcome = "You slip away unnoticed, but feel uneasy about keeping the wallet.";
         else
             stats.Popularity = max(0, stats.Popularity - 8);
-            stats.Stress = min(100, stats.Stress + 24);
+            stats.Stress = min(100, stats.Stress + 20);
             stats.Fatigue = min(100, stats.Fatigue + 10);
             outcome = "A nearby student spots you and calls you out.";
         end
@@ -139,12 +135,12 @@ elseif name == "The Lost Item"
 elseif name == "The Lost Assignment"
     if choice == 1
         stats.(subject) = min(100, stats.(subject) + 5);
-        stats.Stress = min(100, stats.Stress + 14);
+        stats.Stress = min(100, stats.Stress + 10);
         stats.Fatigue = min(100, stats.Fatigue + 5);
         outcome = "You use the assignment to review, but worry about keeping it.";
     elseif choice == 2
         stats.Popularity = min(100, stats.Popularity + 4);
-        stats.Stress = max(0, stats.Stress - 3);
+        stats.Stress = max(0, stats.Stress - 5);
         outcome = "You return the assignment before its owner gets too far.";
     end
 
@@ -156,7 +152,7 @@ elseif name == "The Jammed Locker"
             stats.Stress = max(0, stats.Stress - 5);
             outcome = "Together, you work the locker open and your classmate thanks you.";
         else
-            stats.Stress = min(100, stats.Stress + 14);
+            stats.Stress = min(100, stats.Stress + 10);
             stats.Fatigue = min(100, stats.Fatigue + 5);
             outcome = "The locker stays stuck despite your effort, and the bell is near.";
         end
@@ -171,8 +167,8 @@ elseif name == "The Lucky Vending Machine"
             stats.Fatigue = max(0, stats.Fatigue - 5);
             outcome = "The snack drops into the tray before the teacher looks over.";
         else
-            stats.Stress = min(100, stats.Stress + 18);
-            stats.Fatigue = min(100, stats.Fatigue + 7);
+            stats.Stress = min(100, stats.Stress + 15);
+            stats.Fatigue = min(100, stats.Fatigue + 5);
             stats.Popularity = max(0, stats.Popularity - 3);
             outcome = "The machine rattles loudly, and the teacher catches you trying.";
         end
@@ -183,7 +179,7 @@ elseif name == "The Lucky Vending Machine"
 elseif name == "The Dropped Stack"
     if choice == 1
         stats.(subject) = min(100, stats.(subject) + 4);
-        stats.Stress = min(100, stats.Stress + 14);
+        stats.Stress = min(100, stats.Stress + 10);
         stats.Fatigue = min(100, stats.Fatigue + 5);
         outcome = "You glance at the note and learn a bit of useful class gossip.";
     elseif choice == 2
