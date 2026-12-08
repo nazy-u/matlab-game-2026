@@ -6,7 +6,7 @@ close all
 game = simpleGameEngine('retro_pack.png', 16, 16, 3);
 
 % Start Screen
-
+1
 % Walls & Sprites
 startScene = ones(12, 16);
 startScene(1,:) = 555;
@@ -33,7 +33,11 @@ choice = getKeyboardInput(game);
 
 
 if choice ~= '1'
+    close all
+    clear
+    clc
     return
+
 end
 
 delete(menuText);
@@ -189,7 +193,7 @@ while currentDay <= totalDays
             unlockedActivities(end + 1) = newUnlock;
         end
 
-        % Advance time 45 mins
+        % Advance time 45 minds
         [stats, currentTime] = advanceGameTime(stats, currentTime, 45);
 
         % Give the player a one-hour lunch period after the second class
@@ -239,3 +243,7 @@ end
 
 % Show the final grades and stats after the last day
 BlinkEnd(game, stats, totalDays, storyPanel, choicePanels);
+
+clc
+clear
+close all

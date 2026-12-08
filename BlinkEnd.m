@@ -11,7 +11,9 @@ scene(6,8) = 243;
 drawScene(game, scene);
 title("Game Over!");
 
-if all([stats.Math, stats.English, stats.History, stats.Science] >= 61)
+if(stats.Health<=0)
+    reflection = "Your health dropped to 0. Game over!"
+elseif all([stats.Math, stats.English, stats.History, stats.Science] >= 61)
     reflection = "You earned at least a B in every subject. Great work!";
 else
     reflection = "The week is over. Keep working toward a B in every subject.";
