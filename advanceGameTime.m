@@ -11,7 +11,7 @@ stats.Hunger = max(0, stats.Hunger - 5 * hoursPassed);
 % Poor health needs reduce health only for hours that have passed.
 if hoursPassed > 0 && ...
         (stats.Hunger < 50 || stats.Fatigue >= 50 || stats.Stress >= 50)
-    stats.Health = max(0, stats.Health - 2 * hoursPassed);
+    stats.Health = max(0, stats.Health - 5 * hoursPassed);
 end
 
 currentTime = newTime;
