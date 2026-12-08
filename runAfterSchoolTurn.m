@@ -14,7 +14,7 @@ completedActivities = strings(1, 0);
 % If player just left w/out completing everything
 wentHomeEarly = false;
 
-while currentTime < closingTime
+while currentTime < closingTime && stats.Health > 0
 
     drawScene(game, hallway());
     title("Hallway");
@@ -53,6 +53,9 @@ while currentTime < closingTime
             unlockedActivities(end + 1) = newUnlock;
         end
         [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
+        if stats.Health <= 0
+            break
+        end
     else
         % The remaining menu numbers select an unlocked activity
         activity = availableActivities(choice - 2);
@@ -61,6 +64,9 @@ while currentTime < closingTime
             activity, stats, subjects);
         completedActivities(end + 1) = activity;
         [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
+        if stats.Health <= 0
+            break
+        end
 
         % Draw classroom scene with the chosen activity
         drawScene(game, classroom());
@@ -84,24 +90,26 @@ while currentTime < closingTime
 end
 
 % After leaving or closing time, send the player home to choose sleep/study
-drawScene(game, homeScene());
+if stats.Health > 0
+    drawScene(game, homeScene());
 
-title("Home");
-set(gca, 'XTick', [], 'YTick', []);
-set(statsPanel, 'String', ...
-    statsSummary(stats, day, currentTime, showAllStats));
+    title("Home");
+    set(gca, 'XTick', [], 'YTick', []);
+    set(statsPanel, 'String', ...
+        statsSummary(stats, day, currentTime, showAllStats));
 
-% Check if the player left early, or got kicked out
-if wentHomeEarly
-    story = "You head home for the evening.";
-else
-    story = "The school is closed for the night. You head home.";
+    % Check if the player left early, or got kicked out
+    if wentHomeEarly
+        story = "You head home for the evening.";
+    else
+        story = "The school is closed for the night. You head home.";
+    end
+    set(storyPanel, 'String', story);
+    set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
+    set(choicePanels(2:3), 'Visible', 'off');
+    showAllStats = waitForContinue( ...
+        game, statsPanel, stats, day, currentTime, showAllStats);
 end
-set(storyPanel, 'String', story);
-set(choicePanels(1), 'String', "1. Continue", 'Visible', 'on');
-set(choicePanels(2:3), 'Visible', 'off');
-showAllStats = waitForContinue( ...
-    game, statsPanel, stats, day, currentTime, showAllStats);
 end
 
 % Changes stats based on the outcome of their activities

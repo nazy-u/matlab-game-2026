@@ -162,12 +162,16 @@ firstHallwayVisit = true;
 unlockedActivities = strings(1, 0);
 
 % Repeat the school schedule until all five days are complete
-while currentDay <= totalDays
+while currentDay <= totalDays && stats.Health > 0
 
     % Start each day with a hallway choice before the first class
     [hallwayEvents, stats, showAllStats, newUnlock] = runHallwayTurn( ...
         game, hallwayEvents, currentDay, currentTime, subjects(1), stats, ...
         statsPanel, storyPanel, choicePanels, showAllStats, firstHallwayVisit);
+
+    if stats.Health <= 0
+        break
+    end
 
     % Check if any new activities are unlocked
     if newUnlock ~= ""
@@ -177,6 +181,9 @@ while currentDay <= totalDays
 
     % Advance time 15 mins
     [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
+    if stats.Health <= 0
+        break
+    end
     firstHallwayVisit = false;
 
     % Run the four subjects in order, updating 
@@ -195,6 +202,9 @@ while currentDay <= totalDays
 
         % Advance time 45 minds
         [stats, currentTime] = advanceGameTime(stats, currentTime, 45);
+        if stats.Health <= 0
+            break
+        end
 
         % Give the player a one-hour lunch period after the second class
         if i == 2
@@ -205,6 +215,10 @@ while currentDay <= totalDays
 
             if newUnlock ~= ""
                 unlockedActivities(end + 1) = newUnlock;
+            end
+
+            if stats.Health <= 0
+                break
             end
 
         % Add hallway choices between classes, but not after the last class
@@ -220,8 +234,15 @@ while currentDay <= totalDays
             end
 
             [stats, currentTime] = advanceGameTime(stats, currentTime, 15);
+            if stats.Health <= 0
+                break
+            end
 
         end
+    end
+
+    if stats.Health <= 0
+        break
     end
 
     % After the last class, call runAfterSchoolTurn for choices at home and
@@ -235,6 +256,10 @@ while currentDay <= totalDays
         game, currentDay, currentTime, subjects, stats, statsPanel, ...
         storyPanel, choicePanels, showAllStats);
 
+    if stats.Health <= 0
+        break
+    end
+
     % Increment current day + set time to 8AM again
     currentDay = currentDay + 1;
     currentTime = 8 * 60;
@@ -242,7 +267,7 @@ while currentDay <= totalDays
 end
 
 % Show the final grades and stats after the last day
-BlinkEnd(game, stats, totalDays, storyPanel, choicePanels);
+BlinkEnd(game, stats, min(currentDay, totalDays), storyPanel, choicePanels);
 
 clc
 clear

@@ -8,12 +8,10 @@ hoursPassed = floor(newTime / 60) - floor(currentTime / 60);
 % Drop hunger stat by 5 every hour
 stats.Hunger = max(0, stats.Hunger - 5 * hoursPassed);
 
-if(stats.Hunger < 50 || stats.Fatigue>= 50 || stats.Stress >= 50)
-    stats.Health= stats.Health -5;
-end
-
-if(stats.Health <=0)
-    BlinkEnd(game, stats, totalDays, storyPanel, choicePanels);
+% Poor health needs reduce health only for hours that have passed.
+if hoursPassed > 0 && ...
+        (stats.Hunger < 50 || stats.Fatigue >= 50 || stats.Stress >= 50)
+    stats.Health = max(0, stats.Health - 2 * hoursPassed);
 end
 
 currentTime = newTime;

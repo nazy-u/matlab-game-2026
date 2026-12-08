@@ -11,8 +11,8 @@ scene(6,8) = 243;
 drawScene(game, scene);
 title("Game Over!");
 
-if(stats.Health<=0)
-    reflection = "Your health dropped to 0. Game over!"
+if stats.Health <= 0
+    reflection = "Your health dropped to 0. Game over!";
 elseif all([stats.Math, stats.English, stats.History, stats.Science] >= 61)
     reflection = "You earned at least a B in every subject. Great work!";
 else
@@ -64,7 +64,7 @@ xlabel("");
 end
 
 function grade = letterGrade(score)
-if score >= 81
+if score >= 90
     grade = "A";
 elseif score >= 61
     grade = "B";

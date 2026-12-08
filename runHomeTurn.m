@@ -5,7 +5,7 @@ function [stats, showAllStats, currentTime] = runHomeTurn( ...
     choicePanels, showAllStats)
 studyCount = 0;
 
-while true
+while stats.Health > 0
     drawScene(game, homeScene());
     title("Home");
     set(gca, 'XTick', [], 'YTick', []);
@@ -35,6 +35,9 @@ while true
         stats.Fatigue = min(100, stats.Fatigue + 5);
         [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
         studyCount = studyCount + 1;
+        if stats.Health <= 0
+            break
+        end
         outcome = "You study " + studySubject + " and make progress.";
     end
 
