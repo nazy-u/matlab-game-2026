@@ -25,12 +25,12 @@ for i = 1:length(statNames)
 
     isSchoolGrade = any(statName == ["Math", "English", "History", "Science"]);
     if isSchoolGrade
-        if score >= 81
-            bonus = bonus + 50;
+        if score >= 90
+            bonus = bonus + 60;
             ranks(i) = "A";
            
         elseif score >= 61
-            bonus = bonus + 25;
+            bonus = bonus + 30;
             ranks(i) = "B";
 
         elseif score >= 41
@@ -38,16 +38,16 @@ for i = 1:length(statNames)
             ranks(i) = "C";
 
         else
-            bonus = bonus - 10;
+            bonus = bonus - 20;
             ranks(i) = "D/F";
 
         end
     elseif score >= 75
-        bonus = bonus + 50;
+        bonus = bonus + 60;
         ranks(i) = "A";
 
     elseif score >= 60
-        bonus = bonus + 25;
+        bonus = bonus + 30;
         ranks(i) = "B";
 
     elseif score >= 40
@@ -55,7 +55,7 @@ for i = 1:length(statNames)
         ranks(i) = "C";
 
     else
-        bonus = bonus - 10;
+        bonus = bonus - 20;
         ranks(i) = "D";
 
     end

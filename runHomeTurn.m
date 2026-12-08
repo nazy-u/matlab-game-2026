@@ -25,14 +25,15 @@ while stats.Health > 0
 
     previousStats = stats;
     if choice == 1
-        stats.Fatigue = max(0, stats.Fatigue - 30);
-        stats.Stress = max(0, stats.Stress - 20);
+        stats.Fatigue = max(0, stats.Fatigue - 25);
+        stats.Stress = max(0, stats.Stress - 15);
         currentTime = 24 * 60;
         outcome = "You get a full night's sleep and feel more rested.";
     else
         studySubject = subjects(choice - 1);
-        stats.(studySubject) = min(100, stats.(studySubject) + 3);
-        stats.Fatigue = min(100, stats.Fatigue + 5);
+        stats.(studySubject) = min(100, stats.(studySubject) + 4);
+        stats.Fatigue = min(100, stats.Fatigue + 7);
+        stats.Stress = min(100, stats.Stress + 3);
         [stats, currentTime] = advanceGameTime(stats, currentTime, 60);
         studyCount = studyCount + 1;
         if stats.Health <= 0

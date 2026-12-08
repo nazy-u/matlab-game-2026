@@ -116,21 +116,24 @@ end
 function [stats, outcome] = applyAfterSchoolActivity(activity, stats, subjects)
 if activity == "Study Group"
     subject = lowestSubject(stats, subjects);
-    stats.(subject) = min(100, stats.(subject) + 3);
-    stats.Fatigue = min(100, stats.Fatigue + 5);
+    stats.(subject) = min(100, stats.(subject) + 4);
+    stats.Intelligence = min(100, stats.Intelligence + 4);
+    stats.Fatigue = min(100, stats.Fatigue + 8);
+    stats.Stress = min(100, stats.Stress + 2);
     outcome = "You review class notes with the group and learn more in " + ...
         subject + ".";
 
 elseif activity == "Kitten Care"
-    stats.Charisma = min(100, stats.Charisma + 5);
-    stats.Fatigue = min(100, stats.Fatigue + 5);
-    stats.Stress = max(0, stats.Stress - 5);
+    stats.Charisma = min(100, stats.Charisma + 7);
+    stats.Fatigue = min(100, stats.Fatigue + 4);
+    stats.Stress = max(0, stats.Stress - 12);
     outcome = "You help care for the kitten and leave feeling calmer.";
 
 elseif activity == "Club Hangout"
-    stats.Popularity = min(100, stats.Popularity + 5);
-    stats.Fatigue = min(100, stats.Fatigue + 5);
-    stats.Stress = max(0, stats.Stress - 5);
+    stats.Popularity = min(100, stats.Popularity + 7);
+    stats.Charisma = min(100, stats.Charisma + 3);
+    stats.Fatigue = min(100, stats.Fatigue + 8);
+    stats.Stress = max(0, stats.Stress - 10);
     outcome = "You spend time with the club and get to know everyone better.";
 
 

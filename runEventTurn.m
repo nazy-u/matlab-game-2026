@@ -191,6 +191,9 @@ elseif eventName == "The Lost Item"
 elseif eventName == "The Lucky Vending Machine"
     successChoice = 1;
     statNames = ["Charisma", "Popularity"];
+elseif eventName == "The Jammed Locker"
+    successChoice = 1;
+    statNames = ["Charisma", "Popularity"];
 end
 
 % If there is no success odds, then leave it empty
