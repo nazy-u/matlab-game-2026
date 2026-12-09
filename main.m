@@ -6,7 +6,7 @@ close all
 game = simpleGameEngine('retro_pack.png', 16, 16, 3);
 
 % Start Screen
-1
+
 % Walls & Sprites
 startScene = ones(12, 16);
 startScene(1,:) = 555;
