@@ -35,7 +35,9 @@ for group = 1:length(groups)
         if nargin > 4
             change = stats.(name) - previousStats.(name);
 
-            if change ~= 0
+            isHiddenDecrease = ...
+                (strcmp(name, 'Health') || strcmp(name, 'Hunger')) && change < 0;
+            if change ~= 0 && ~isHiddenDecrease
                 valueText = sprintf('%s: %g (%+g)', ...
                     name, stats.(name), change);
             end
